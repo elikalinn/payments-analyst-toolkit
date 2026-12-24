@@ -36,6 +36,8 @@ Four sequences of the fictional project "Tidewell Tap", in which a phone becomes
 
 ## What the diagrams leave out
 
+These diagrams follow messages. For who does what, waits and deadlines, use the [BPMN library of ten card processes](https://elikalinn.com/resources/bpmn-card-process-library/), from onboarding to incident handling.
+
 They show one illustrative setup per process, not every variant: no ATM flows, no single-message (0200) purchases, no Jaywan dispute stages, and only the acquirer-to-network leg in message terms. For field-level detail use the [ISO 8583 message library](https://elikalinn.com/resources/iso-8583-message-library/); for requirement and test templates that match these processes, see [Templates](https://elikalinn.com/resources/templates/); for one-page summaries, [Cheat sheets](https://elikalinn.com/resources/cheat-sheets/).
 
 If you publish a diagram, write "Diagram: elikalinn.com" or "Based on a diagram by elikalinn.com" next to it or in the sources of the document.

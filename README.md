@@ -12,6 +12,7 @@ Everything here comes from [elikalinn.com](https://elikalinn.com/), where each f
 | [`sql/`](sql/) | A month of a fictional acquirer in nine tables, 20 tasks, 20 solutions | [SQL for payments analysts](https://elikalinn.com/resources/sql-for-payments-analysts/) |
 | [`labs/`](labs/) | 8 investigations with data: a falling approval rate, a reconciliation gap, a wrong card range table and others. Worked answers are in a separate folder | [Resources, "Practice labs with data"](https://elikalinn.com/resources/) |
 | [`diagrams/`](diagrams/) | 12 process diagrams for draw.io, with SVG copies | [Card payment process diagrams](https://elikalinn.com/resources/card-payment-process-diagrams/) |
+| [`bpmn/`](bpmn/) | Ten card processes as BPMN 2.0 files, plus a practice model with six mistakes | [BPMN card process library](https://elikalinn.com/resources/bpmn-card-process-library/) |
 | [`mappings/`](mappings/) | An ISO 8583 field mapping, a terminal parameter table and a filled interface mapping of a SoftPOS project | [Templates](https://elikalinn.com/resources/templates/) |
 | [`templates/`](templates/) | A business requirements document, an end-to-end test matrix and two checklists | [Templates](https://elikalinn.com/resources/templates/) |
 

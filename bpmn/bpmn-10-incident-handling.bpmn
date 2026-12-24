@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="defs_incident-handling" name="Incident handling" targetNamespace="https://elikalinn.com/bpmn/incident-handling" exporter="elikalinn.com BPMN library" exporterVersion="2026-12">
+  <bpmn:collaboration id="collab">
+    <bpmn:documentation>A payment incident at an acquirer in the UAE. The 4-hour and 24-hour notices come from the CBUAE Operational Risk Management Regulation, C 1/2026, Article 15.2; the 30-minute escalation is illustrative.</bpmn:documentation>
+    <bpmn:participant id="mer" name="Merchants" />
+    <bpmn:participant id="acq" name="Tidewell Payments (acquirer)" processRef="proc_acq" />
+    <bpmn:participant id="cb" name="Central Bank of the UAE" />
+    <bpmn:messageFlow id="m_inf_mer_18" name="Status" sourceRef="inf" targetRef="mer" />
+    <bpmn:messageFlow id="m_n4_cb_19" name="First notice" sourceRef="n4" targetRef="cb" />
+    <bpmn:messageFlow id="m_n24_cb_20" name="Summary" sourceRef="n24" targetRef="cb" />
+    <bpmn:messageFlow id="m_nr_cb_21" name="Normal service" sourceRef="nr" targetRef="cb" />
+  </bpmn:collaboration>
+  <bpmn:process id="proc_acq" name="Tidewell Payments (acquirer)" isExecutable="false">
+    <bpmn:laneSet id="ls_acq">
+      <bpmn:lane id="sup" name="Support and monitoring"><bpmn:flowNodeRef>s</bpmn:flowNodeRef><bpmn:flowNodeRef>cls</bpmn:flowNodeRef><bpmn:flowNodeRef>g1</bpmn:flowNodeRef><bpmn:flowNodeRef>e0</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="im" name="Incident manager"><bpmn:flowNodeRef>ps</bpmn:flowNodeRef><bpmn:flowNodeRef>inf</bpmn:flowNodeRef><bpmn:flowNodeRef>rca</bpmn:flowNodeRef><bpmn:flowNodeRef>e2</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="tec" name="Technical team"><bpmn:flowNodeRef>fix</bpmn:flowNodeRef><bpmn:flowNodeRef>t3</bpmn:flowNodeRef><bpmn:flowNodeRef>esc</bpmn:flowNodeRef><bpmn:flowNodeRef>e1</bpmn:flowNodeRef></bpmn:lane>
+      <bpmn:lane id="cmp" name="Finance and compliance"><bpmn:flowNodeRef>n4</bpmn:flowNodeRef><bpmn:flowNodeRef>t24</bpmn:flowNodeRef><bpmn:flowNodeRef>n24</bpmn:flowNodeRef><bpmn:flowNodeRef>pj</bpmn:flowNodeRef><bpmn:flowNodeRef>nr</bpmn:flowNodeRef><bpmn:flowNodeRef>cln</bpmn:flowNodeRef></bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="s" name="Approval rate below threshold"><bpmn:outgoing>f_s_cls</bpmn:outgoing><bpmn:conditionalEventDefinition id="ed_s"><bpmn:condition xsi:type="bpmn:tFormalExpression">approvalRate &lt; threshold for 5 minutes</bpmn:condition></bpmn:conditionalEventDefinition></bpmn:startEvent>
+    <bpmn:userTask id="cls" name="Confirm, measure, set severity"><bpmn:incoming>f_s_cls</bpmn:incoming><bpmn:outgoing>f_cls_g1</bpmn:outgoing></bpmn:userTask>
+    <bpmn:exclusiveGateway id="g1" name="Major?"><bpmn:incoming>f_cls_g1</bpmn:incoming><bpmn:outgoing>f_g1_e0</bpmn:outgoing><bpmn:outgoing>f_g1_ps</bpmn:outgoing></bpmn:exclusiveGateway>
+    <bpmn:endEvent id="e0" name="Handled in the normal queue"><bpmn:incoming>f_g1_e0</bpmn:incoming></bpmn:endEvent>
+    <bpmn:parallelGateway id="ps"><bpmn:incoming>f_g1_ps</bpmn:incoming><bpmn:outgoing>f_ps_inf</bpmn:outgoing><bpmn:outgoing>f_ps_fix</bpmn:outgoing><bpmn:outgoing>f_ps_n4</bpmn:outgoing></bpmn:parallelGateway>
+    <bpmn:sendTask id="inf" name="Tell merchants what still works"><bpmn:incoming>f_ps_inf</bpmn:incoming><bpmn:outgoing>f_inf_pj</bpmn:outgoing></bpmn:sendTask>
+    <bpmn:userTask id="fix" name="Restore service: roll back or reroute"><bpmn:incoming>f_ps_fix</bpmn:incoming><bpmn:outgoing>f_fix_nr</bpmn:outgoing></bpmn:userTask>
+    <bpmn:boundaryEvent id="t3" name="30 min, no cause found" attachedToRef="fix" cancelActivity="false"><bpmn:outgoing>f_t3_esc</bpmn:outgoing><bpmn:timerEventDefinition id="ed_t3"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT30M</bpmn:timeDuration></bpmn:timerEventDefinition></bpmn:boundaryEvent>
+    <bpmn:userTask id="esc" name="Call vendor and management"><bpmn:incoming>f_t3_esc</bpmn:incoming><bpmn:outgoing>f_esc_e1</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="e1" name="Escalated"><bpmn:incoming>f_esc_e1</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sendTask id="n4" name="Notify within 4 hours"><bpmn:incoming>f_ps_n4</bpmn:incoming><bpmn:outgoing>f_n4_t24</bpmn:outgoing></bpmn:sendTask>
+    <bpmn:intermediateCatchEvent id="t24" name="Before hour 24"><bpmn:incoming>f_n4_t24</bpmn:incoming><bpmn:outgoing>f_t24_n24</bpmn:outgoing><bpmn:timerEventDefinition id="ed_t24"><bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT20H</bpmn:timeDuration></bpmn:timerEventDefinition></bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="n24" name="Send the summary report"><bpmn:incoming>f_t24_n24</bpmn:incoming><bpmn:outgoing>f_n24_pj</bpmn:outgoing></bpmn:sendTask>
+    <bpmn:parallelGateway id="pj"><bpmn:incoming>f_inf_pj</bpmn:incoming><bpmn:incoming>f_nr_pj</bpmn:incoming><bpmn:incoming>f_n24_pj</bpmn:incoming><bpmn:outgoing>f_pj_cln</bpmn:outgoing></bpmn:parallelGateway>
+    <bpmn:sendTask id="nr" name="Report return to normal"><bpmn:incoming>f_fix_nr</bpmn:incoming><bpmn:outgoing>f_nr_pj</bpmn:outgoing></bpmn:sendTask>
+    <bpmn:userTask id="cln" name="Clean up holds and duplicates"><bpmn:incoming>f_pj_cln</bpmn:incoming><bpmn:outgoing>f_cln_rca</bpmn:outgoing></bpmn:userTask>
+    <bpmn:userTask id="rca" name="Find the root cause, set actions"><bpmn:incoming>f_cln_rca</bpmn:incoming><bpmn:outgoing>f_rca_e2</bpmn:outgoing></bpmn:userTask>
+    <bpmn:endEvent id="e2" name="Closed in the incident register"><bpmn:incoming>f_rca_e2</bpmn:incoming></bpmn:endEvent>
+    <bpmn:sequenceFlow id="f_s_cls" sourceRef="s" targetRef="cls" />
+    <bpmn:sequenceFlow id="f_cls_g1" sourceRef="cls" targetRef="g1" />
+    <bpmn:sequenceFlow id="f_g1_e0" name="No" sourceRef="g1" targetRef="e0" />
+    <bpmn:sequenceFlow id="f_g1_ps" name="Yes" sourceRef="g1" targetRef="ps" />
+    <bpmn:sequenceFlow id="f_ps_inf" sourceRef="ps" targetRef="inf" />
+    <bpmn:sequenceFlow id="f_ps_fix" sourceRef="ps" targetRef="fix" />
+    <bpmn:sequenceFlow id="f_ps_n4" sourceRef="ps" targetRef="n4" />
+    <bpmn:sequenceFlow id="f_t3_esc" sourceRef="t3" targetRef="esc" />
+    <bpmn:sequenceFlow id="f_esc_e1" sourceRef="esc" targetRef="e1" />
+    <bpmn:sequenceFlow id="f_n4_t24" sourceRef="n4" targetRef="t24" />
+    <bpmn:sequenceFlow id="f_t24_n24" sourceRef="t24" targetRef="n24" />
+    <bpmn:sequenceFlow id="f_inf_pj" sourceRef="inf" targetRef="pj" />
+    <bpmn:sequenceFlow id="f_fix_nr" sourceRef="fix" targetRef="nr" />
+    <bpmn:sequenceFlow id="f_nr_pj" sourceRef="nr" targetRef="pj" />
+    <bpmn:sequenceFlow id="f_n24_pj" sourceRef="n24" targetRef="pj" />
+    <bpmn:sequenceFlow id="f_pj_cln" sourceRef="pj" targetRef="cln" />
+    <bpmn:sequenceFlow id="f_cln_rca" sourceRef="cln" targetRef="rca" />
+    <bpmn:sequenceFlow id="f_rca_e2" sourceRef="rca" targetRef="e2" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="diagram"><bpmndi:BPMNPlane id="plane" bpmnElement="collab">
+    <bpmndi:BPMNShape id="mer_di" bpmnElement="mer" isHorizontal="true" bioc:stroke="#0A1A33" bioc:fill="#F3F5F8" color:border-color="#0A1A33" color:background-color="#F3F5F8"><dc:Bounds x="160" y="80" width="1615" height="46" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="acq_di" bpmnElement="acq" isHorizontal="true" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="160" y="180" width="1615" height="832" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="sup_di" bpmnElement="sup" isHorizontal="true" bioc:stroke="#5B6B7F" color:border-color="#5B6B7F"><dc:Bounds x="190" y="180" width="1585" height="236" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="im_di" bpmnElement="im" isHorizontal="true" bioc:stroke="#5B6B7F" color:border-color="#5B6B7F"><dc:Bounds x="190" y="416" width="1585" height="124" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="tec_di" bpmnElement="tec" isHorizontal="true" bioc:stroke="#5B6B7F" color:border-color="#5B6B7F"><dc:Bounds x="190" y="540" width="1585" height="236" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cmp_di" bpmnElement="cmp" isHorizontal="true" bioc:stroke="#5B6B7F" color:border-color="#5B6B7F"><dc:Bounds x="190" y="776" width="1585" height="236" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cb_di" bpmnElement="cb" isHorizontal="true" bioc:stroke="#0A1A33" bioc:fill="#F3F5F8" color:border-color="#0A1A33" color:background-color="#F3F5F8"><dc:Bounds x="160" y="1066" width="1615" height="46" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="s_di" bpmnElement="s" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="275" y="336" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="253" y="377" width="79" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cls_di" bpmnElement="cls" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="374" y="312" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="g1_di" bpmnElement="g1" isMarkerVisible="true" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="553" y="329" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="592" y="318" width="36" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="e0_di" bpmnElement="e0" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="560" y="224" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="481" y="228" width="73" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="ps_di" bpmnElement="ps" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="553" y="453" width="50" height="50" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="inf_di" bpmnElement="inf" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="666" y="436" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="fix_di" bpmnElement="fix" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="666" y="560" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="esc_di" bpmnElement="esc" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="834" y="672" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="e1_di" bpmnElement="e1" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="1012" y="696" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1005" y="737" width="50" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n4_di" bpmnElement="n4" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="666" y="908" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t24_di" bpmnElement="t24" bioc:stroke="#9A5B00" bioc:fill="#FFF3D9" color:border-color="#9A5B00" color:background-color="#FFF3D9"><dc:Bounds x="837" y="932" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="818" y="973" width="75" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="n24_di" bpmnElement="n24" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="928" y="908" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="pj_di" bpmnElement="pj" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="1268" y="813" width="50" height="50" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="nr_di" bpmnElement="nr" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="1089" y="796" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="cln_di" bpmnElement="cln" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="1374" y="796" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="rca_di" bpmnElement="rca" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="1520" y="436" width="116" height="84" /></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="e2_di" bpmnElement="e2" bioc:stroke="#0A1A33" bioc:fill="#FFFFFF" color:border-color="#0A1A33" color:background-color="#FFFFFF"><dc:Bounds x="1698" y="460" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1676" y="501" width="80" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNShape id="t3_di" bpmnElement="t3" bioc:stroke="#9A5B00" bioc:fill="#FFF3D9" color:border-color="#9A5B00" color:background-color="#FFF3D9"><dc:Bounds x="726" y="626" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="642" y="663" width="86" height="28" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+    <bpmndi:BPMNEdge id="f_s_cls_di" bpmnElement="f_s_cls" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="311" y="354" /><di:waypoint x="374" y="354" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_cls_g1_di" bpmnElement="f_cls_g1" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="490" y="354" /><di:waypoint x="553" y="354" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_g1_e0_di" bpmnElement="f_g1_e0" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="578" y="329" /><di:waypoint x="578" y="260" /><bpmndi:BPMNLabel><dc:Bounds x="557" y="308" width="16" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_g1_ps_di" bpmnElement="f_g1_ps" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="578" y="379" /><di:waypoint x="578" y="453" /><bpmndi:BPMNLabel><dc:Bounds x="583" y="385" width="20" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_ps_inf_di" bpmnElement="f_ps_inf" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="603" y="478" /><di:waypoint x="666" y="478" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_ps_fix_di" bpmnElement="f_ps_fix" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="578" y="503" /><di:waypoint x="578" y="602" /><di:waypoint x="666" y="602" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_ps_n4_di" bpmnElement="f_ps_n4" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="578" y="503" /><di:waypoint x="578" y="950" /><di:waypoint x="666" y="950" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_t3_esc_di" bpmnElement="f_t3_esc" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="744" y="662" /><di:waypoint x="744" y="714" /><di:waypoint x="834" y="714" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_esc_e1_di" bpmnElement="f_esc_e1" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="950" y="714" /><di:waypoint x="1012" y="714" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_n4_t24_di" bpmnElement="f_n4_t24" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="782" y="950" /><di:waypoint x="837" y="950" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_t24_n24_di" bpmnElement="f_t24_n24" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="873" y="950" /><di:waypoint x="928" y="950" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_inf_pj_di" bpmnElement="f_inf_pj" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="782" y="478" /><di:waypoint x="1293" y="478" /><di:waypoint x="1293" y="813" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_fix_nr_di" bpmnElement="f_fix_nr" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="782" y="602" /><di:waypoint x="1147" y="602" /><di:waypoint x="1147" y="796" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_nr_pj_di" bpmnElement="f_nr_pj" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="1205" y="838" /><di:waypoint x="1268" y="838" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_n24_pj_di" bpmnElement="f_n24_pj" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="1044" y="950" /><di:waypoint x="1293" y="950" /><di:waypoint x="1293" y="863" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_pj_cln_di" bpmnElement="f_pj_cln" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="1318" y="838" /><di:waypoint x="1374" y="838" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_cln_rca_di" bpmnElement="f_cln_rca" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="1490" y="838" /><di:waypoint x="1578" y="838" /><di:waypoint x="1578" y="520" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="f_rca_e2_di" bpmnElement="f_rca_e2" bioc:stroke="#0A1A33" color:border-color="#0A1A33"><di:waypoint x="1636" y="478" /><di:waypoint x="1698" y="478" /></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="m_inf_mer_18_di" bpmnElement="m_inf_mer_18" bioc:stroke="#0A5BBF" color:border-color="#0A5BBF"><di:waypoint x="724" y="436" /><di:waypoint x="724" y="126" /><bpmndi:BPMNLabel><dc:Bounds x="729" y="145" width="33" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="m_n4_cb_19_di" bpmnElement="m_n4_cb_19" bioc:stroke="#0A5BBF" color:border-color="#0A5BBF"><di:waypoint x="724" y="992" /><di:waypoint x="724" y="1066" /><bpmndi:BPMNLabel><dc:Bounds x="729" y="1031" width="56" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="m_n24_cb_20_di" bpmnElement="m_n24_cb_20" bioc:stroke="#0A5BBF" color:border-color="#0A5BBF"><di:waypoint x="986" y="992" /><di:waypoint x="986" y="1066" /><bpmndi:BPMNLabel><dc:Bounds x="991" y="1031" width="49" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+    <bpmndi:BPMNEdge id="m_nr_cb_21_di" bpmnElement="m_nr_cb_21" bioc:stroke="#0A5BBF" color:border-color="#0A5BBF"><di:waypoint x="1147" y="880" /><di:waypoint x="1147" y="1066" /><bpmndi:BPMNLabel><dc:Bounds x="1152" y="1031" width="75" height="15" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+  </bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

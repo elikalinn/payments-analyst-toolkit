@@ -2,6 +2,10 @@
 
 Dates are the days of release. IDs of test cases, tasks and labs stay the same between versions.
 
+## 1.1.0 (2026-12-24)
+
+- New folder `bpmn/`: ten card processes in BPMN 2.0, draw.io, SVG and PNG, and a practice model with six mistakes and its correction.
+
 ## 1.0.0 (2026-12-24)
 
 First public version.
