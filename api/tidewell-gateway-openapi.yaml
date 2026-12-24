@@ -1,0 +1,595 @@
+# Tidewell gateway API: description for the practice sandbox.
+# Tidewell Payments is a fictional UAE acquirer. No real gateway works exactly like this.
+# Guide: https://elikalinn.com/guides/api-testing-for-payment-analysts/
+# Server: python tidewell-mock-server.py
+openapi: 3.1.0
+info:
+  title: Tidewell gateway API (fictional, practice sandbox)
+  version: 1.0.0
+  description: |
+    Card payments with a payment token: authorise, capture, void, refund.
+
+    **Amounts** are whole numbers of minor units: AED 245.00 is `24500`, KWD 12.340 is `12340`.
+    For currencies with three decimals the last digit must be 0.
+
+    **Idempotency.** Every POST under `/v1/payments` needs an `Idempotency-Key`. The first answer
+    with status 2xx is stored and returned again for the same key and the same body, with the header
+    `Idempotent-Replayed: true`. A refused request (4xx) does not use up the key. The same key with
+    another body gives 422; the same key while the first request is still running gives 409.
+    The mock keeps keys until it is reset.
+
+    **Errors** use `application/problem+json` (RFC 9457) with one extra field, `code`, for programs.
+    A declined card is not an error: the answer is 201 with status `declined`.
+
+    **After 504 the result is unknown.** Look the payment up by `merchant_reference`, or repeat the
+    request with the same key.
+  license:
+    name: Free to use and change, with attribution to elikalinn.com
+    url: https://elikalinn.com/
+servers:
+  - url: http://127.0.0.1:8085
+    description: Mock server on your own computer
+tags:
+  - name: Payments
+  - name: Clearing
+  - name: Sandbox
+    description: Exists only in the mock. A real gateway has no such paths.
+  - name: Demo shop
+    description: Two receivers of the same webhook, one careless and one careful.
+security:
+  - apiKey: []
+
+paths:
+  /v1/payments:
+    post:
+      tags: [Payments]
+      operationId: createPayment
+      summary: Authorise a payment, and capture it unless told otherwise
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentRequest'}
+            example:
+              amount: 24500
+              currency: AED
+              merchant_reference: DM-10001
+              payment_token: tok_visa_ok
+      responses:
+        '201': {$ref: '#/components/responses/Payment'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/StillProcessing'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '504': {$ref: '#/components/responses/Problem'}
+    get:
+      tags: [Payments]
+      operationId: findPayments
+      summary: Find payments by the merchant's own reference
+      parameters:
+        - name: merchant_reference
+          in: query
+          required: true
+          schema: {type: string}
+      responses:
+        '200':
+          description: All payments with this reference, oldest first. More than one is possible.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, payments]
+                additionalProperties: false
+                properties:
+                  count: {type: integer, minimum: 0}
+                  payments:
+                    type: array
+                    items: {$ref: '#/components/schemas/Payment'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+  /v1/payments/{payment_id}:
+    parameters:
+      - $ref: '#/components/parameters/PaymentId'
+    get:
+      tags: [Payments]
+      operationId: getPayment
+      summary: Read one payment in its current state
+      responses:
+        '200': {$ref: '#/components/responses/Payment'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+  /v1/payments/{payment_id}/captures:
+    parameters:
+      - $ref: '#/components/parameters/PaymentId'
+    post:
+      tags: [Payments]
+      operationId: capturePayment
+      summary: Capture all or part of an authorised payment
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/AmountRequest'}
+      responses:
+        '201': {$ref: '#/components/responses/Payment'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '504': {$ref: '#/components/responses/Problem'}
+  /v1/payments/{payment_id}/voids:
+    parameters:
+      - $ref: '#/components/parameters/PaymentId'
+    post:
+      tags: [Payments]
+      operationId: voidPayment
+      summary: Cancel an authorised payment before any capture
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false}
+      responses:
+        '200': {$ref: '#/components/responses/Payment'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '504': {$ref: '#/components/responses/Problem'}
+  /v1/payments/{payment_id}/refunds:
+    parameters:
+      - $ref: '#/components/parameters/PaymentId'
+    post:
+      tags: [Payments]
+      operationId: refundPayment
+      summary: Refund all or part of what was captured
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/MockScenario'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/RefundRequest'}
+      responses:
+        '201': {$ref: '#/components/responses/Payment'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+        '504': {$ref: '#/components/responses/Problem'}
+  /v1/clearing-records:
+    get:
+      tags: [Clearing]
+      operationId: listClearingRecords
+      summary: Clearing records, one per capture and one per refund
+      parameters:
+        - name: payment_id
+          in: query
+          schema: {type: string}
+      responses:
+        '200':
+          description: Records written so far
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, records]
+                additionalProperties: false
+                properties:
+                  count: {type: integer, minimum: 0}
+                  records:
+                    type: array
+                    items: {$ref: '#/components/schemas/ClearingRecord'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+
+  /v1/test/reset:
+    post:
+      tags: [Sandbox]
+      operationId: resetSandbox
+      summary: Forget everything and start numbering from 1
+      responses:
+        '200':
+          description: The sandbox is empty
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state, api_version]
+                additionalProperties: false
+                properties:
+                  state: {const: empty}
+                  api_version: {type: string}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+  /v1/test/messages:
+    get:
+      tags: [Sandbox]
+      operationId: listMessages
+      summary: The webhook messages the gateway would post, signed at this moment
+      responses:
+        '200':
+          description: Messages, oldest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, messages]
+                additionalProperties: false
+                properties:
+                  count: {type: integer, minimum: 0}
+                  messages:
+                    type: array
+                    items: {$ref: '#/components/schemas/Message'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+  /v1/test/close-day:
+    post:
+      tags: [Sandbox]
+      operationId: closeDay
+      summary: Write clearing records for all captures and refunds not cleared yet
+      responses:
+        '200':
+          description: Number of new records and totals per currency
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [records, totals]
+                additionalProperties: false
+                properties:
+                  records: {type: integer, minimum: 0}
+                  totals:
+                    type: object
+                    additionalProperties:
+                      type: object
+                      required: [sales, refunds]
+                      additionalProperties: false
+                      properties:
+                        sales: {$ref: '#/components/schemas/MajorAmount'}
+                        refunds: {$ref: '#/components/schemas/MajorAmount'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+
+  /shop/naive/webhooks:
+    post:
+      tags: [Demo shop]
+      operationId: naiveReceiver
+      summary: Believes every message, in the order of arrival, and acts each time
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentEvent'}
+      responses:
+        '200': {$ref: '#/components/responses/ShopOrder'}
+        '400': {$ref: '#/components/responses/Problem'}
+  /shop/safe/webhooks:
+    post:
+      tags: [Demo shop]
+      operationId: safeReceiver
+      summary: Checks signature and time, processes a message id once, asks the gateway for the current state
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/WebhookId'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentEvent'}
+      responses:
+        '200': {$ref: '#/components/responses/ShopOrder'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+
+webhooks:
+  paymentEvent:
+    post:
+      summary: Sent to the merchant after every change of a payment
+      description: |
+        The same message may arrive more than once, and messages may arrive in any order.
+        `webhook-id` stays the same when a message is repeated.
+      parameters:
+        - $ref: '#/components/parameters/WebhookId'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentEvent'}
+      responses:
+        '200':
+          description: Received. Any other status means the message will be sent again.
+
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: A full key may move money; a read key may only look.
+
+  parameters:
+    PaymentId:
+      name: payment_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^pay_[0-9]{6}$'}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: New for every new operation, unchanged when the same operation is repeated.
+      schema: {type: string, minLength: 1, maxLength: 64}
+    MockScenario:
+      name: Mock-Scenario
+      in: header
+      description: Exists only in the mock. Makes it misbehave in a chosen way.
+      schema: {type: string, enum: [answer-lost, rate-limited, slow]}
+    WebhookId:
+      name: webhook-id
+      in: header
+      required: true
+      schema: {type: string}
+    WebhookTimestamp:
+      name: webhook-timestamp
+      in: header
+      required: true
+      description: Seconds since 1 January 1970, UTC.
+      schema: {type: string, pattern: '^[0-9]+$'}
+    WebhookSignature:
+      name: webhook-signature
+      in: header
+      required: true
+      description: |
+        `v1,` and the base64 of HMAC-SHA256 over `webhook-id.webhook-timestamp.body`, with the
+        base64-decoded webhook secret as the key. The scheme follows Standard Webhooks.
+      schema: {type: string}
+
+  responses:
+    Payment:
+      description: The payment in its current state. Status 201 with `declined` is a normal answer.
+      headers:
+        Idempotent-Replayed:
+          description: Present, with the value true, when the answer is a stored one.
+          schema: {type: string, const: 'true'}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Payment'}
+    Problem:
+      description: The request was not carried out. After 504 the result is unknown.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    Unauthenticated:
+      description: No valid key, or no valid signature
+      headers:
+        WWW-Authenticate:
+          required: true
+          schema: {type: string}
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    StillProcessing:
+      description: The first request with this key is still running
+      headers:
+        Retry-After:
+          schema: {type: integer, minimum: 1}
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    TooManyRequests:
+      description: Nothing was processed. Wait as long as Retry-After says.
+      headers:
+        Retry-After:
+          required: true
+          schema: {type: integer, minimum: 1}
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    ShopOrder:
+      description: What the shop did with the message, and the order afterwards
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [result, order]
+            additionalProperties: false
+            properties:
+              result: {type: string, enum: [applied, duplicate]}
+              order:
+                type: object
+                required: [merchant_reference, status, parcels_sent, messages_received]
+                additionalProperties: false
+                properties:
+                  merchant_reference: {type: string}
+                  status: {type: string}
+                  parcels_sent: {type: integer, minimum: 0}
+                  messages_received: {type: integer, minimum: 1}
+
+  schemas:
+    MinorAmount:
+      description: Whole number of minor units
+      type: integer
+      minimum: 1
+      maximum: 99999999
+    MajorAmount:
+      description: Amount as text in major units, with the decimals of the currency
+      type: string
+      pattern: '^[0-9]+\.[0-9]{2,3}$'
+    Currency:
+      type: string
+      enum: [AED, SAR, QAR, USD, KWD, BHD, OMR]
+    PaymentRequest:
+      type: object
+      required: [amount, currency, merchant_reference, payment_token]
+      additionalProperties: false
+      properties:
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+        currency: {$ref: '#/components/schemas/Currency'}
+        merchant_reference:
+          description: The merchant's order number. Not unique by itself.
+          type: string
+          minLength: 1
+          maxLength: 40
+        payment_token:
+          description: Stands for a card. Card numbers are refused.
+          type: string
+          enum: [tok_visa_ok, tok_mastercard_ok, tok_visa_low_funds, tok_mastercard_do_not_honour]
+        capture:
+          type: string
+          enum: [automatic, manual]
+          default: automatic
+        description: {type: string}
+    AmountRequest:
+      type: object
+      required: [amount]
+      additionalProperties: false
+      properties:
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+    RefundRequest:
+      type: object
+      required: [amount]
+      additionalProperties: false
+      properties:
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+        reason: {type: string}
+    Capture:
+      type: object
+      required: [id, amount, created_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^cap_[0-9]{6}$'}
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+        created_at: {type: string, format: date-time}
+    Refund:
+      description: A new message with an approval code and an RRN of its own
+      type: object
+      required: [id, amount, approval_code, rrn, created_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^ref_[0-9]{6}$'}
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+        approval_code: {type: string, pattern: '^[0-9A-Z]{6}$'}
+        rrn: {type: string, pattern: '^[0-9]{12}$'}
+        created_at: {type: string, format: date-time}
+    Payment:
+      type: object
+      required: [id, merchant_reference, status, amount, currency, amount_captured, amount_refunded, capture,
+                 card, response_code, approval_code, rrn, captures, refunds, created_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^pay_[0-9]{6}$'}
+        merchant_reference: {type: string}
+        status:
+          type: string
+          enum: [authorised, partially_captured, captured, voided, partially_refunded, refunded, declined]
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+        currency: {$ref: '#/components/schemas/Currency'}
+        amount_captured: {type: integer, minimum: 0}
+        amount_refunded: {type: integer, minimum: 0}
+        capture: {type: string, enum: [automatic, manual]}
+        card:
+          type: object
+          required: [network, last4]
+          additionalProperties: false
+          properties:
+            network: {type: string, enum: [visa, mastercard]}
+            last4: {type: string, pattern: '^[0-9]{4}$'}
+        response_code:
+          description: The issuer's answer, two characters, as in ISO 8583 data element 39
+          type: string
+          pattern: '^[0-9A-Z]{2}$'
+        approval_code:
+          description: Six characters when approved, null when declined
+          type: [string, 'null']
+          pattern: '^[0-9A-Z]{6}$'
+        rrn:
+          description: Retrieval reference number, 12 digits
+          type: string
+          pattern: '^[0-9]{12}$'
+        captures:
+          type: array
+          items: {$ref: '#/components/schemas/Capture'}
+        refunds:
+          type: array
+          items: {$ref: '#/components/schemas/Refund'}
+        created_at: {type: string, format: date-time}
+    PaymentEvent:
+      type: object
+      required: [type, occurred_at, data]
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum: [payment.authorised, payment.captured, payment.declined, payment.voided, payment.refunded]
+        occurred_at: {type: string, format: date-time}
+        data: {$ref: '#/components/schemas/Payment'}
+    Message:
+      type: object
+      required: [payment_id, type, message_id, body, timestamp, signature]
+      additionalProperties: false
+      properties:
+        payment_id: {type: string}
+        type: {type: string}
+        message_id: {type: string}
+        body:
+          description: The exact text that was signed. Send it unchanged.
+          type: string
+        timestamp: {type: string, pattern: '^[0-9]+$'}
+        signature: {type: string}
+    ClearingRecord:
+      type: object
+      required: [record_id, record_type, processing_date, arn, payment_id, source_id, merchant_reference,
+                 approval_code, rrn, amount, currency]
+      additionalProperties: false
+      properties:
+        record_id: {type: string}
+        record_type: {type: string, enum: [sale, refund]}
+        processing_date: {type: string, format: date}
+        arn:
+          description: Acquirer reference number, 23 digits, new for every record
+          type: string
+          pattern: '^[0-9]{23}$'
+        payment_id: {type: string}
+        source_id:
+          description: The capture or refund this record clears
+          type: string
+        merchant_reference: {type: string}
+        approval_code: {type: string, pattern: '^[0-9A-Z]{6}$'}
+        rrn: {type: string, pattern: '^[0-9]{12}$'}
+        amount: {$ref: '#/components/schemas/MajorAmount'}
+        currency: {$ref: '#/components/schemas/Currency'}
+    Problem:
+      type: object
+      required: [type, title, status, code, detail]
+      additionalProperties: false
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        code: {description: Stable text for programs, type: string}
+        detail: {type: string}
+        field: {type: string}

@@ -2,6 +2,11 @@
 
 Dates are the days of release. IDs of test cases, tasks and labs stay the same between versions.
 
+## 1.2.0 (2026-12-24)
+
+- New folder `api/`: OpenAPI description of a fictional payment gateway, a Postman collection with 40 requests and a mock server in one Python file.
+- New folder `metrics/`: a dictionary of 30 payment metrics, each with a definition and SQL.
+
 ## 1.1.0 (2026-12-24)
 
 - New folder `bpmn/`: ten card processes in BPMN 2.0, draw.io, SVG and PNG, and a practice model with six mistakes and its correction.

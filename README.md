@@ -15,6 +15,8 @@ Everything here comes from [elikalinn.com](https://elikalinn.com/), where each f
 | [`bpmn/`](bpmn/) | Ten card processes as BPMN 2.0 files, plus a practice model with six mistakes | [BPMN card process library](https://elikalinn.com/resources/bpmn-card-process-library/) |
 | [`mappings/`](mappings/) | An ISO 8583 field mapping, a terminal parameter table and a filled interface mapping of a SoftPOS project | [Templates](https://elikalinn.com/resources/templates/) |
 | [`templates/`](templates/) | A business requirements document, an end-to-end test matrix and two checklists | [Templates](https://elikalinn.com/resources/templates/) |
+| [`api/`](api/) | An OpenAPI description of a fictional payment gateway, a Postman collection and a local mock server | [API testing for payment analysts](https://elikalinn.com/guides/api-testing-for-payment-analysts/) |
+| [`metrics/`](metrics/) | A dictionary of payment metrics: definition, numerator, denominator, exclusions | [Payment metrics and reporting](https://elikalinn.com/guides/payments-metrics-and-reporting/) |
 
 ## Ten minutes to something useful
 

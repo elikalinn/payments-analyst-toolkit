@@ -1,0 +1,37 @@
+{
+  "id": "cd48d75f-0ffc-550c-864b-14fe1240fa61",
+  "name": "Tidewell sandbox (local mock)",
+  "_postman_variable_scope": "environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8085",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "api_version",
+      "value": "1.0.0",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "api_key",
+      "value": "test-key-full-0001",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "api_key_read_only",
+      "value": "test-key-read-0002",
+      "type": "default",
+      "enabled": true
+    },
+    {
+      "key": "webhook_secret",
+      "value": "ZHVtbXktc2VjcmV0LWZvci10ZXN0cy1vbmx5",
+      "type": "default",
+      "enabled": true
+    }
+  ]
+}
