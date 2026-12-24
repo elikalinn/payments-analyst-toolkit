@@ -1,0 +1,17 @@
+bin6,brand,is_jaywan,cobadge_partner,issuer_country,card_type,product,note
+400000,Visa,0,,ARE,debit,standard debit,Public test number; issuer attributes assigned for the exercise
+401288,Visa,0,,ARE,debit,premium debit,Public test number; issuer attributes assigned for the exercise
+411111,Visa,0,,ARE,credit,credit,Public test number; issuer attributes assigned for the exercise
+520000,Mastercard,0,,ARE,debit,standard debit,Public test number; issuer attributes assigned for the exercise
+520082,Mastercard,0,,ARE,debit,premium debit,Public test number; issuer attributes assigned for the exercise
+510510,Mastercard,0,,ARE,prepaid,prepaid,Public test number; issuer attributes assigned for the exercise
+555555,Mastercard,0,,ARE,credit,credit,Public test number; issuer attributes assigned for the exercise
+999901,Jaywan,1,,ARE,debit,standard debit,"Placeholder, not a real Jaywan range"
+999902,Jaywan,1,,ARE,debit,premium debit,"Placeholder, not a real Jaywan range"
+999903,Jaywan,1,,ARE,prepaid,prepaid,"Placeholder, not a real Jaywan range"
+999911,Jaywan,1,Visa,ARE,debit,standard debit,Placeholder; co-badged Jaywan + Visa
+999912,Jaywan,1,Mastercard,ARE,debit,standard debit,Placeholder; co-badged Jaywan + Mastercard
+424242,Visa,0,,GBR,credit,credit,Public test number; issuer attributes assigned for the exercise
+400005,Visa,0,,USA,debit,standard debit,Public test number; issuer attributes assigned for the exercise
+476173,Visa,0,,SAU,debit,standard debit,Public test number; issuer attributes assigned for the exercise
+222300,Mastercard,0,,IND,credit,credit,Public test number; issuer attributes assigned for the exercise

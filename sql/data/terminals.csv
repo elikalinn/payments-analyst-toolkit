@@ -1,0 +1,150 @@
+terminal_id,merchant_id,model,kernel_list,installed_on,software_updated_on
+TW000101,M001,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-03-06,2026-09-30
+TW000102,M001,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-02-17,2026-05-04
+TW000103,M001,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-09-23,2026-09-23
+TW000104,M001,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-10-01,2026-10-01
+TW000105,M001,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-10-01,2026-10-01
+TW000106,M001,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-10-01,2026-10-01
+TW000107,M001,P2,contact,2025-09-17,2026-03-25
+TW000108,M001,P2,contact,2025-09-17,2026-09-21
+TW000109,M002,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-01-23,2023-09-03
+TW000110,M002,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-03-01,2022-05-07
+TW000111,M002,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-12-06,2023-10-28
+TW000112,M002,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-07-07,2023-05-25
+TW000113,M002,P2,contact,2021-10-17,2021-12-23
+TW000114,M002,P2,contact,2021-10-17,2022-06-06
+TW000115,M003,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-08-18,2023-01-05
+TW000116,M003,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-09-15,2022-04-09
+TW000117,M003,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-07-15,2022-09-30
+TW000118,M003,P2,contact,2021-06-05,2022-05-02
+TW000119,M003,P2,contact,2021-06-05,2021-11-22
+TW000120,M004,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-03-28,2023-04-03
+TW000121,M004,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-05-21,2022-02-04
+TW000122,M004,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-10-03,2022-04-16
+TW000123,M004,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-03-05,2022-06-07
+TW000124,M004,P2,contact,2019-12-03,2020-01-23
+TW000125,M005,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-12-01,2024-10-09
+TW000126,M005,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-07-20,2024-03-18
+TW000127,M005,P2,contact,2023-04-08,2024-01-23
+TW000128,M006,ECOM,,2021-04-29,2021-07-07
+TW000129,M007,P3,contact; C-2 Mastercard; C-3 Visa,2023-11-12,2024-04-24
+TW000130,M007,P3,contact; C-2 Mastercard; C-3 Visa,2023-12-15,2024-11-20
+TW000131,M007,P3,contact; C-2 Mastercard; C-3 Visa,2024-04-21,2024-11-08
+TW000132,M007,P3,contact; C-2 Mastercard; C-3 Visa,2024-10-24,2025-10-14
+TW000133,M008,P3,contact; C-2 Mastercard; C-3 Visa,2023-07-16,2023-12-14
+TW000134,M008,P3,contact; C-2 Mastercard; C-3 Visa,2022-07-27,2023-03-01
+TW000135,M008,P3,contact; C-2 Mastercard; C-3 Visa,2022-09-21,2023-04-24
+TW000136,M009,P3,contact; C-2 Mastercard; C-3 Visa,2021-09-09,2022-05-18
+TW000137,M009,P3,contact; C-2 Mastercard; C-3 Visa,2021-11-17,2022-11-17
+TW000138,M010,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-02-28,2025-10-03
+TW000139,M010,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-12-10,2025-08-04
+TW000140,M010,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-03-14,2026-11-18
+TW000141,M010,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-10-09,2026-11-18
+TW000142,M011,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-04-25,2024-12-30
+TW000143,M011,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-11-17,2026-11-18
+TW000144,M012,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-08-29,2024-06-12
+TW000145,M012,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-07-12,2026-11-18
+TW000146,M012,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-03-19,2026-11-18
+TW000147,M012,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-10-03,2026-11-18
+TW000148,M013,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-04-12,2022-01-03
+TW000149,M013,P2,contact,2020-11-23,2021-04-04
+TW000150,M014,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-12-22,2026-09-14
+TW000151,M014,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-02-20,2026-05-01
+TW000152,M014,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-05-20,2025-10-07
+TW000153,M015,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-02-01,2025-04-05
+TW000154,M015,P2,contact,2024-08-21,2025-05-12
+TW000155,M016,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-05-28,2022-10-06
+TW000156,M016,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-01-14,2023-09-21
+TW000157,M016,P3,contact; C-2 Mastercard; C-3 Visa,2022-05-20,2023-04-04
+TW000158,M016,P3,contact; C-2 Mastercard; C-3 Visa,2022-04-22,2023-05-17
+TW000159,M016,P3,contact; C-2 Mastercard; C-3 Visa,2022-12-08,2024-01-08
+TW000160,M016,P3,contact; C-2 Mastercard; C-3 Visa,2022-01-29,2022-11-08
+TW000161,M017,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-08-13,2022-09-28
+TW000162,M017,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-12-06,2023-05-09
+TW000163,M017,P3,contact; C-2 Mastercard; C-3 Visa,2022-11-14,2023-09-26
+TW000164,M017,P3,contact; C-2 Mastercard; C-3 Visa,2022-05-02,2022-11-19
+TW000165,M017,P3,contact; C-2 Mastercard; C-3 Visa,2022-07-10,2023-01-15
+TW000166,M018,P3,contact; C-2 Mastercard; C-3 Visa,2021-10-18,2022-04-29
+TW000167,M018,P3,contact; C-2 Mastercard; C-3 Visa,2022-04-26,2022-12-10
+TW000168,M018,P3,contact; C-2 Mastercard; C-3 Visa,2022-02-26,2022-09-28
+TW000169,M019,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-05-21,2022-07-12
+TW000170,M019,ECOM,,2021-06-11,2022-06-06
+TW000171,M020,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-08-15,2025-03-28
+TW000172,M021,ECOM,,2026-01-11,2026-09-14
+TW000173,M022,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-12-22,2026-03-07
+TW000174,M022,ECOM,,2026-03-23,2026-08-23
+TW000175,M023,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-06-11,2024-10-03
+TW000176,M023,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-04-18,2025-04-14
+TW000177,M024,ECOM,,2023-02-23,2023-06-30
+TW000178,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2026-01-30,2026-11-18
+TW000179,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-02-28,2026-11-18
+TW000180,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-04-30,2026-11-18
+TW000181,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-04-10,2026-11-18
+TW000182,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-04-07,2026-11-18
+TW000183,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-02-18,2026-11-18
+TW000184,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-02-26,2026-11-18
+TW000185,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-09-19,2026-11-18
+TW000186,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-12-25,2026-11-18
+TW000187,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-09-26,2026-11-18
+TW000188,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-09-28,2026-11-18
+TW000189,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2026-02-02,2026-11-18
+TW000190,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-05-02,2026-11-18
+TW000191,M025,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-11-12,2026-11-18
+TW000192,M026,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-12-22,2022-06-01
+TW000193,M026,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-01-29,2021-07-22
+TW000194,M026,P3,contact; C-2 Mastercard; C-3 Visa,2021-05-28,2021-09-14
+TW000195,M027,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-04-15,2024-03-08
+TW000196,M027,P3,contact; C-2 Mastercard; C-3 Visa,2023-03-23,2023-10-12
+TW000197,M028,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-10-10,2026-10-18
+TW000198,M028,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-09-08,2026-02-07
+TW000199,M029,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-03-10,2021-10-18
+TW000200,M030,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-10-09,2022-04-17
+TW000201,M030,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-12-04,2022-02-24
+TW000202,M030,P2,contact,2020-08-21,2020-10-25
+TW000203,M031,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-09-06,2026-06-18
+TW000204,M031,P2,contact,2024-11-16,2025-07-09
+TW000205,M032,ECOM,,2025-11-08,2026-01-27
+TW000206,M033,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-11-15,2025-10-06
+TW000207,M033,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-02-08,2026-01-20
+TW000208,M033,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-04-25,2025-06-16
+TW000209,M034,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-05-12,2025-01-30
+TW000210,M034,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-06-30,2025-05-12
+TW000211,M035,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-03-13,2022-09-25
+TW000212,M035,P2,contact,2021-09-21,2022-05-30
+TW000213,M036,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-08-15,2024-01-17
+TW000214,M036,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-11-07,2023-01-09
+TW000215,M037,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-11-29,2023-09-21
+TW000216,M037,P2,contact,2021-11-08,2022-02-26
+TW000217,M038,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-01-17,2024-06-03
+TW000218,M039,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-11-26,2025-12-29
+TW000219,M039,P2,contact,2025-07-16,2026-06-07
+TW000220,M040,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-03-03,2026-05-23
+TW000221,M040,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-02-05,2026-10-23
+TW000222,M040,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-10-08,2026-09-20
+TW000223,M040,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-08-16,2026-11-18
+TW000224,M040,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-10-05,2026-11-18
+TW000225,M041,ECOM,,2025-01-19,2025-02-23
+TW000226,M042,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-09-23,2024-11-21
+TW000227,M043,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-09-28,2026-11-18
+TW000228,M043,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-05-30,2026-11-18
+TW000229,M044,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-03-10,2026-11-18
+TW000230,M044,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-04-12,2026-11-18
+TW000231,M045,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2022-03-08,2022-07-13
+TW000232,M046,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2025-02-18,2025-07-28
+TW000233,M046,P2,contact,2024-05-21,2024-08-10
+TW000234,M047,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-03-06,2024-01-12
+TW000235,M047,P2,contact,2021-11-15,2022-04-22
+TW000236,M048,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-10-28,2022-09-09
+TW000237,M049,ECOM,,2022-04-22,2022-10-21
+TW000238,M050,ECOM,,2022-07-14,2022-12-22
+TW000239,M051,ECOM,,2024-07-09,2025-02-12
+TW000240,M052,ECOM,,2021-06-04,2022-03-19
+TW000241,M053,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-06-07,2021-11-11
+TW000242,M054,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-10-04,2025-06-04
+TW000243,M054,S1,C-2 Mastercard; C-3 Visa; Jaywan,2025-05-06,2026-11-18
+TW000244,M055,P2,contact,2020-12-06,2021-10-18
+TW000245,M056,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2023-05-04,2023-10-28
+TW000246,M057,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2021-09-17,2022-06-01
+TW000247,M058,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2026-11-27,2026-11-27
+TW000248,M059,P1,contact; C-2 Mastercard; C-3 Visa; Jaywan,2024-08-29,2025-07-15
+TW000249,M060,P2,contact,2023-12-22,2024-02-18

@@ -1,0 +1,8 @@
+# Keep every file byte for byte: the CSV files are imported by other programs
+* -text
+*.csv diff
+*.sql linguist-detectable
+*.sqlite binary
+*.xlsx binary
+*.docx binary
+*.png binary

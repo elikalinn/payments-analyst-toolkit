@@ -1,0 +1,18 @@
+line,section,description,count,base_aed,rate,amount_aed
+1,Activity,Card sales,2449,,,374100.00
+2,Activity,Refunds,38,,,-6328.75
+3,Activity,Chargebacks,4,,,-937.75
+4,Fees,"MDR: UAE debit and prepaid, store",899,95720.00,0.95%,-909.34
+5,Fees,"MDR: UAE credit, store",569,91500.00,1.60%,-1464.00
+6,Fees,"MDR: International, store",403,45160.00,2.30%,-1038.68
+7,Fees,"MDR: UAE debit and prepaid, online",248,52860.00,1.20%,-634.32
+8,Fees,"MDR: UAE credit, online",248,66040.00,1.85%,-1221.74
+9,Fees,"MDR: International, online",93,24640.00,2.30%,-566.72
+10,Fees,Online authorisation fee,589,,AED 0.10,-58.90
+11,Fees,Terminal rental,14,,AED 45.00,-630.00
+12,Fees,Chargeback fee,5,,AED 75.00,-375.00
+13,Fees,PCI programme fee,1,,AED 149.00,-149.00
+14,Tax,VAT on fees,,,5%,-711.24
+15,Reserve,Rolling reserve held,,143540.00,5%,-7177.00
+16,Reserve,Rolling reserve released (July 2026),,,,5157.50
+17,Payable,Net payable for October 2026,,,,357055.06

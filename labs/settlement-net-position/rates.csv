@@ -1,0 +1,12 @@
+segment,mcc,product,channel,rate_pct,cap_aed,source
+Petrol,5541,STD_DEBIT,POS,0.50,25.00,CBUAE Notice 1998/2024
+Petrol,5541,PREM_DEBIT,POS,0.50,25.00,CBUAE Notice 1998/2024
+Petrol,5541,PREPAID,POS,0.50,25.00,CBUAE Notice 1998/2024
+General,any other,STD_DEBIT,POS,0.75,37.50,CBUAE Notice 1998/2024
+General,any other,STD_DEBIT,ONLINE,1.00,50.00,CBUAE Notice 1998/2024
+General,any other,PREM_DEBIT,POS,1.00,50.00,CBUAE Notice 1998/2024
+General,any other,PREM_DEBIT,ONLINE,1.00,50.00,CBUAE Notice 1998/2024
+General,any other,PREPAID,POS,1.00,50.00,CBUAE Notice 1998/2024
+General,any other,PREPAID,ONLINE,1.00,50.00,CBUAE Notice 1998/2024
+Credit,any,CREDIT,POS,1.50,,Lab assumption
+Credit,any,CREDIT,ONLINE,1.50,,Lab assumption

@@ -1,0 +1,28 @@
+network,line,records,amount_aed
+Visa,Purchases,329,302919.65
+Visa,Refunds,6,-36892.50
+Visa,Chargebacks,2,-2534.25
+Visa,Second presentments,0,0.00
+Visa,Interchange on purchases,,-3215.36
+Visa,Interchange on refunds,,491.73
+Visa,Scheme fee,,-302.92
+Visa,NET POSITION (DRAFT),,260466.35
+Visa,NET POSITION (NETWORK ADVICE),,260762.99
+Mastercard,Purchases,263,152651.85
+Mastercard,Refunds,5,-16256.15
+Mastercard,Chargebacks,2,2835.00
+Mastercard,Second presentments,1,3240.00
+Mastercard,Interchange on purchases,,-1519.22
+Mastercard,Interchange on refunds,,222.61
+Mastercard,Scheme fee,,-152.65
+Mastercard,NET POSITION (DRAFT),,141021.44
+Mastercard,NET POSITION (NETWORK ADVICE),,135351.44
+Jaywan,Purchases,119,96807.15
+Jaywan,Refunds,3,-1052.05
+Jaywan,Chargebacks,0,0.00
+Jaywan,Second presentments,0,0.00
+Jaywan,Interchange on purchases,,-774.64
+Jaywan,Interchange on refunds,,-10.09
+Jaywan,Scheme fee,,-96.81
+Jaywan,NET POSITION (DRAFT),,94873.56
+Jaywan,NET POSITION (NETWORK ADVICE),,94893.74

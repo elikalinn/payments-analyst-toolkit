@@ -1,0 +1,13 @@
+terminal_id,merchant,mcc,country,jaywan_aid,jaywan_kernel
+T01,Dunebrook Markets Al Barsha,5411,AE,Y,Y
+T02,Dunebrook Markets Al Barsha,5411,AE,Y,Y
+T03,Dunebrook Markets Deira,5411,AE,Y,Y
+T04,Dunebrook Markets Deira,5411,AE,Y,Y
+T05,Dunebrook Markets Khalifa City,5411,AE,Y,Y
+T06,Dunebrook Markets Khalifa City,5411,AE,N,N
+T07,Sandline Fuel Al Quoz,5541,AE,Y,Y
+T08,Sandline Fuel Al Quoz,5541,AE,Y,N
+T09,Tamarind Bay Hotel,7011,AE,Y,Y
+T10,Dunebrook Markets Muscat,5411,OM,N,N
+T11,Dunebrook Markets London,5411,GB,N,N
+WEB,Dunebrook Markets Online,5411,AE,,

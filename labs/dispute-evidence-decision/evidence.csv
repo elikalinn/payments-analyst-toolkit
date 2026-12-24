@@ -1,0 +1,19 @@
+evidence_id,case_id,received_on,supplied_by,document,content
+E01,C1,2026-12-06,Gateway,3-D Secure record,"EMV 3DS, authentication status Y, ECI 05, CAVV present. Linked to authorisation RRN 629917568525, 26 Oct 2026 21:07, AED 1,180.00."
+E02,C1,2026-12-06,Merchant,Letter,The customer has shopped with us before and never complained.
+E03,C1,2026-12-07,Courier,Proof of delivery,"Delivered 27 Oct 2026, 11:40, Flat 902, Tower B, Marina Walk, Dubai Marina, Dubai, UAE. Signed for by the building reception."
+E04,C2,2026-12-10,Merchant,Order record,"Order 88120, delivery agreed for 21 Nov 2026, 12:00 to 16:00, to Villa 14, Street 23, Al Barsha 2, Dubai, UAE."
+E05,C2,2026-12-10,Courier,Tracking page,"Delivered 21 Nov 2026, 14:05, Al Barsha, Dubai."
+E06,C2,2026-12-10,Merchant,Letter,"The courier confirms delivery, so the claim is false."
+E07,C3,2026-12-14,Merchant,Letter,The customer never contacted us to cancel.
+E08,C3,2026-12-14,Merchant,Subscription terms,"AED 89.00 a month, no end date. Cancel at any time by message or phone; cancellation takes effect from the next billing date."
+E09,C3,2026-12-14,Merchant,Help desk export,"2 Nov 2026, 09:12, chat, card ending 9016: ""please stop my delivery pass from this month"". Status: closed, no action."
+E10,C3,2026-12-14,Merchant,Usage log,Last free delivery on the pass: 30 Oct 2026.
+E11,C4,2026-12-08,Gateway,3-D Secure record,"EMV 3DS, authentication status Y, ECI 05, CAVV present. Linked to authorisation RRN 631316328184, 09 Nov 2026 20:14, AED 640.00."
+E12,C4,2026-12-08,Merchant,Letter,"3-D Secure was passed, so the bank must pay. This was the first order from this customer account and we hold nothing else on it."
+E13,C4,2026-12-09,Courier,Proof of delivery,"Delivered 10 Nov 2026, 17:22, Flat 118, Building 6, International City, Dubai, UAE. Left at the door, no name taken."
+E14,C5,2026-12-02,Merchant,Itemised receipt,"Store 12, till 4, 12 Nov 2026 18:02, RRN 631614636083, approval 119611, AED 64.50: rice 5 kg, sunflower oil, eggs, bread."
+E15,C5,2026-12-02,Merchant,Letter,Both payments are genuine. We do not charge twice.
+E16,C6,2026-12-13,Merchant,Return note,"Store 7, 18 Nov 2026: 4 of 4 items returned, unopened. Refund due: AED 500.00 to card ending 4473."
+E17,C6,2026-12-13,Merchant,Refund slip,"24 Nov 2026 13:48, card ending 4473, refund AED 320.00, approval 649677."
+E18,C6,2026-12-13,Merchant,Letter,The refund has been made. The chargeback should be cancelled.

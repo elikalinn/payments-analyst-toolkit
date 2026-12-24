@@ -1,0 +1,33 @@
+name: Correction
+description: A fact, a rule, a number or an expected result is wrong
+title: "Correction: "
+labels: ["bug"]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Where is it?
+      description: File, and sheet and cell, case ID, task number or section
+      placeholder: "test-cases/card-payment-test-case-library.xlsx, case CLR-020"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What does it say, and what should it say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: Link and, if possible, the clause or page. Please do not quote documents that are open to participants only.
+    validations:
+      required: false
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Please confirm
+      options:
+        - label: This report contains no confidential material, no real card numbers and no personal data.
+          required: true

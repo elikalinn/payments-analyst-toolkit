@@ -1,0 +1,9 @@
+trace_id,place,what_was_reported
+T1,Web shop,"Two customers since the morning: ""The card is new and I typed the date printed on it."" They typed 12/28 and 09/27."
+T2,"Store 12, till 1","New Mastercard. ""It worked in another shop an hour ago."""
+T3,"Store 12, till 3","Two taps refused. The cashier then asked for the card to be inserted, and it worked."
+T4,"Store 12, till 2","Two customers with different banks: ""I know my PIN."" One of them paid at the next till with the same PIN."
+T5,"Store 12, till 4","Receipt for AED 85.00, declined. ""My salary came in yesterday."""
+T6,"Store 12, till 5 (new)","Refused at the new till, accepted at till 1 a few minutes later. Same card, same basket."
+T7,"Store 12, till 3",The till says declined; the banking app shows AED 312.00 on hold. The customer paid in cash.
+T8,"Store 12, till 1","The till says ""no answer""; the banking app shows AED 268.75 on hold, still there the next morning."

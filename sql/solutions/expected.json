@@ -1,0 +1,249 @@
+{
+  "01-november-counted-in-dubai-time.sql": {
+    "rows": 1,
+    "columns": [
+      "requests",
+      "approved",
+      "approval_rate_pct"
+    ],
+    "check": "approved",
+    "value": 24786
+  },
+  "02-approval-rate-by-network.sql": {
+    "rows": 3,
+    "columns": [
+      "network",
+      "requests",
+      "approved",
+      "approval_rate_pct"
+    ],
+    "check": "network",
+    "value": "Jaywan"
+  },
+  "03-how-customers-pay.sql": {
+    "rows": 4,
+    "columns": [
+      "entry_mode",
+      "approved",
+      "amount_aed",
+      "share_pct"
+    ],
+    "check": "entry_mode",
+    "value": "chip"
+  },
+  "04-why-purchases-are-declined.sql": {
+    "rows": 5,
+    "columns": [
+      "response_code",
+      "declines",
+      "share_of_declines_pct"
+    ],
+    "check": "declines",
+    "value": 634
+  },
+  "05-peak-hours.sql": {
+    "rows": 3,
+    "columns": [
+      "dubai_hour",
+      "approved"
+    ],
+    "check": "dubai_hour",
+    "value": 19
+  },
+  "06-turnover-by-emirate.sql": {
+    "rows": 7,
+    "columns": [
+      "emirate",
+      "merchants",
+      "active_terminals",
+      "approved",
+      "amount_aed"
+    ],
+    "check": "merchants",
+    "value": 32
+  },
+  "07-merchants-who-did-not-trade.sql": {
+    "rows": 3,
+    "columns": [
+      "merchant_id",
+      "name",
+      "onboarded_on",
+      "terminals"
+    ],
+    "check": "merchant_id",
+    "value": "M056"
+  },
+  "08-approved-but-never-cleared.sql": {
+    "rows": 23,
+    "columns": [
+      "auth_id",
+      "terminal_id",
+      "dubai_time",
+      "network",
+      "amount_aed",
+      "approval_code"
+    ],
+    "check": "auth_id",
+    "value": 1657
+  },
+  "09-cleared-without-an-authorisation.sql": {
+    "rows": 9,
+    "columns": [
+      "clearing_id",
+      "merchant_id",
+      "terminal_id",
+      "network",
+      "clearing_date",
+      "amount_aed",
+      "rrn",
+      "approval_code"
+    ],
+    "check": "clearing_id",
+    "value": 501653
+  },
+  "10-a-model-that-started-failing.sql": {
+    "rows": 7,
+    "columns": [
+      "model",
+      "entry_mode",
+      "rate_before",
+      "rate_after",
+      "change_pp"
+    ],
+    "check": "change_pp",
+    "value": -12.4
+  },
+  "11-duplicate-presentments.sql": {
+    "rows": 12,
+    "columns": [
+      "auth_id",
+      "copies",
+      "first_clearing_id",
+      "second_clearing_id",
+      "overcharged_aed"
+    ],
+    "check": "auth_id",
+    "value": 1793
+  },
+  "12-reversed-then-cleared-anyway.sql": {
+    "rows": 7,
+    "columns": [
+      "auth_id",
+      "reversal_auth_id",
+      "clearing_id",
+      "clearing_date",
+      "amount_aed"
+    ],
+    "check": "auth_id",
+    "value": 1898
+  },
+  "13-refunds-without-a-purchase-on-the-same-network.sql": {
+    "rows": 6,
+    "columns": [
+      "clearing_id",
+      "merchant_id",
+      "pan_token",
+      "network",
+      "clearing_date",
+      "refund_aed",
+      "purchase_networks"
+    ],
+    "check": "clearing_id",
+    "value": 502796
+  },
+  "14-interchange-at-the-wrong-rate.sql": {
+    "rows": 8,
+    "columns": [
+      "clearing_id",
+      "merchant_id",
+      "mcc",
+      "product",
+      "entry_mode",
+      "amount_aed",
+      "charged_fils",
+      "expected_fils"
+    ],
+    "check": "clearing_id",
+    "value": 500455
+  },
+  "15-the-payout-that-does-not-match-the-scheme.sql": {
+    "rows": 2,
+    "columns": [
+      "settlement_date",
+      "scheme_gross_aed",
+      "payout_gross_aed",
+      "difference_aed"
+    ],
+    "check": "difference_aed",
+    "value": 1089.34
+  },
+  "16-jaywan-cards-on-the-wrong-network.sql": {
+    "rows": 10,
+    "columns": [
+      "model",
+      "entry_mode",
+      "jaywan_range_requests",
+      "routed_to_jaywan",
+      "routed_elsewhere"
+    ],
+    "check": "routed_elsewhere",
+    "value": 31
+  },
+  "17-currency-conversion-on-uae-cards.sql": {
+    "rows": 5,
+    "columns": [
+      "auth_id",
+      "merchant",
+      "dubai_time",
+      "masked_pan",
+      "network",
+      "currency",
+      "cardholder_amount",
+      "merchant_amount_aed"
+    ],
+    "check": "auth_id",
+    "value": 759
+  },
+  "18-card-testing-on-a-donation-page.sql": {
+    "rows": 1,
+    "columns": [
+      "merchant_id",
+      "name",
+      "dubai_hour",
+      "attempts",
+      "declines",
+      "cards",
+      "avg_amount_aed"
+    ],
+    "check": "declines",
+    "value": 74
+  },
+  "19-disputes-due-this-week.sql": {
+    "rows": 9,
+    "columns": [
+      "dispute_id",
+      "network",
+      "reason_code",
+      "stage",
+      "stage_date",
+      "due_by",
+      "amount_aed",
+      "status"
+    ],
+    "check": "dispute_id",
+    "value": "D0003"
+  },
+  "20-dispute-rate-by-merchant.sql": {
+    "rows": 5,
+    "columns": [
+      "merchant_id",
+      "name",
+      "purchases",
+      "disputes",
+      "dispute_rate_pct",
+      "disputed_aed"
+    ],
+    "check": "merchant_id",
+    "value": "M021"
+  }
+}

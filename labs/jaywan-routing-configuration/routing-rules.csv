@@ -1,0 +1,13 @@
+rule_id,txn_type,merchant_country,currency,mcc,card_class,route,comment
+RR-01,purchase,*,*,5541,co-badged,PARTNER,"Fuel agreement, January 2026"
+RR-02,purchase,*,not AED,*,co-badged,PARTNER,Foreign currency means cross-border
+RR-03,purchase,AE,*,*,co-badged,UAESWITCH,Domestic
+RR-04,purchase,GCC,*,*,co-badged,PARTNER,Interim: question to AEP open
+RR-05,purchase,OTHER,*,*,co-badged,PARTNER,Outside the GCC
+RR-06,refund,*,*,*,co-badged,PARTNER,"Refund file, 2025 layout"
+RR-07,*,*,*,*,jaywan,UAESWITCH,
+RR-08,*,*,*,*,visa,VISA,
+RR-09,*,*,*,*,mastercard,MASTERCARD,
+RR-10,*,*,*,*,token-jaywan,UAESWITCH,
+RR-11,*,*,*,*,token-visa,VISA,
+RR-12,*,*,*,*,token-mastercard,MASTERCARD,

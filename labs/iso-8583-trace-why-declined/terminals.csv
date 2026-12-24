@@ -1,0 +1,7 @@
+terminal_id,place,mcc_on_host,software,pin_key_loaded,host_reads_amount_as
+DBM12001,"Store 12, till 1",5411,5.1.4,2026-08-02 22:15,fils
+DBM12002,"Store 12, till 2",5411,5.1.4,2026-12-13 21:40,fils
+DBM12003,"Store 12, till 3",5411,5.1.4,2026-08-02 22:15,fils
+DBM12004,"Store 12, till 4",5411,5.2.0,2026-08-02 22:15,whole dirhams
+DBM12005,"Store 12, till 5",5921,5.1.4,2026-12-11 22:15,fils
+WEB00001,Web shop,5411,"Checkout 7.3, released 2026-12-13",,fils

@@ -1,0 +1,61 @@
+merchant_id,name,mcc,city,emirate,channel,pricing_model,msc_rate_bp,markup_bp,settlement_cycle,onboarded_on
+M001,Dunebrook Markets Al Barsha,5411,Dubai,Dubai,pos,blended,140,,S+1,2025-09-17
+M002,Dunebrook Markets Deira,5411,Dubai,Dubai,pos,ic++,140,50,S+1,2021-10-17
+M003,Dunebrook Markets Al Nahda,5411,Sharjah,Sharjah,pos,blended,140,,S+0,2021-06-05
+M004,Dunebrook Markets Khalifa City,5411,Abu Dhabi,Abu Dhabi,pos,blended,140,,S+1,2019-12-03
+M005,Dunebrook Markets Al Nuaimiya,5411,Ajman,Ajman,pos,blended,140,,S+0,2023-04-08
+M006,Dunebrook Markets Online,5411,Dubai,Dubai,ecom,blended,215,,S+1,2020-04-26
+M007,Saffron Lantern Kitchen,5812,Dubai,Dubai,pos,ic++,125,60,S+1,2023-08-29
+M008,Olive Courtyard Grill,5812,Abu Dhabi,Abu Dhabi,pos,ic++,225,40,S+0,2022-05-20
+M009,Harbour Lights Seafood,5812,Sharjah,Sharjah,pos,ic++,175,50,S+1,2019-06-14
+M010,Crisp Corner Burgers,5814,Dubai,Dubai,pos,blended,200,,S+1,2024-04-08
+M011,Falafel Lane,5814,Ras Al Khaimah,Ras Al Khaimah,pos,blended,200,,S+0,2023-11-12
+M012,Copperpot Coffee,5814,Dubai,Dubai,pos,ic++,225,50,S+1,2022-11-22
+M013,Morning Crumb Bakery,5462,Fujairah,Fujairah,pos,blended,225,,S+0,2020-11-23
+M014,Mintwell Pharmacy Jumeirah,5912,Dubai,Dubai,pos,ic++,175,50,S+0,2025-02-12
+M015,Mintwell Pharmacy Al Ain,5912,Al Ain,Abu Dhabi,pos,blended,150,,S+0,2024-08-21
+M016,Sandline Fuel Al Quoz,5541,Dubai,Dubai,pos,ic++,150,30,S+1,2021-09-22
+M017,Sandline Fuel Mussafah,5541,Abu Dhabi,Abu Dhabi,pos,blended,200,,S+0,2021-10-09
+M018,Quaybridge Parking,7523,Dubai,Dubai,pos,blended,200,,S+0,2019-05-09
+M019,Palmgrove International School,8211,Sharjah,Sharjah,pos+ecom,ic++,175,40,S+0,2021-03-05
+M020,Brightpath Tutoring Centre,8299,Dubai,Dubai,pos,ic++,175,30,S+0,2023-12-04
+M021,Open Palm Community Fund,8398,Dubai,Dubai,ecom,blended,250,,S+0,2024-10-29
+M022,Keystone Rentals Management,6513,Dubai,Dubai,pos+ecom,ic++,175,60,S+0,2025-01-17
+M023,Harbourline Exchange,6051,Dubai,Dubai,pos,ic++,125,50,S+0,2023-05-29
+M024,Northpoint District Cooling,4900,Dubai,Dubai,ecom,ic++,225,30,S+1,2022-03-14
+M025,Swiftline Limousine,4121,Dubai,Dubai,pos,blended,175,,S+0,2021-05-09
+M026,Seabreeze Corniche Hotel,7011,Abu Dhabi,Abu Dhabi,pos,ic++,200,50,S+1,2020-11-20
+M027,Coral Reef Suites,7011,Ras Al Khaimah,Ras Al Khaimah,pos,ic++,125,60,S+0,2022-07-19
+M028,Goldleaf Jewellers,5944,Dubai,Dubai,pos,blended,125,,S+1,2025-08-16
+M029,Nine Carat House,5944,Dubai,Dubai,pos,ic++,200,30,S+0,2021-03-09
+M030,Voltline Electronics Deira,5732,Dubai,Dubai,pos,ic++,225,50,S+0,2020-08-13
+M031,Voltline Electronics Sharjah,5732,Sharjah,Sharjah,pos,ic++,225,50,S+0,2024-11-16
+M032,Voltline Electronics Online,5732,Dubai,Dubai,ecom,blended,250,,S+1,2025-03-26
+M033,Threadhouse Fashion Dubai,5651,Dubai,Dubai,pos,blended,125,,S+0,2024-10-14
+M034,Threadhouse Fashion Abu Dhabi,5691,Abu Dhabi,Abu Dhabi,pos,blended,175,,S+1,2023-06-20
+M035,Stride Shoes,5661,Ajman,Ajman,pos,blended,125,,S+0,2021-09-21
+M036,Oudhaven Perfumes,5977,Dubai,Dubai,pos,blended,225,,S+0,2022-10-27
+M037,Fieldmark Sports,5941,Dubai,Dubai,pos,blended,200,,S+1,2021-11-08
+M038,Kitebox Toys Sharjah,5945,Sharjah,Sharjah,pos,ic++,125,50,S+0,2023-11-21
+M039,Oakhouse Furniture Dubai,5712,Dubai,Dubai,pos,ic++,175,40,S+1,2025-07-16
+M040,Starlit Cinemas,7832,Abu Dhabi,Abu Dhabi,pos,blended,150,,S+0,2025-07-03
+M041,Wadi Trails Tours,4722,Dubai,Dubai,ecom,blended,250,,S+0,2024-01-05
+M042,Saltwater Spa,7298,Dubai,Dubai,pos,ic++,175,50,S+1,2024-08-19
+M043,Sharp Edge Barbers,7230,Sharjah,Sharjah,pos,blended,225,,S+0,2024-05-10
+M044,Clearwater Car Wash,7542,Umm Al Quwain,Umm Al Quwain,pos,ic++,150,40,S+0,2022-11-17
+M045,Brightsmile Dental,8021,Abu Dhabi,Abu Dhabi,pos,blended,125,,S+1,2021-08-07
+M046,Cedar Family Clinic,8011,Dubai,Dubai,pos,blended,125,,S+1,2024-05-21
+M047,Quickstop Mini Mart Umm Al Quwain,5499,Umm Al Quwain,Umm Al Quwain,pos,blended,125,,S+0,2021-11-15
+M048,Quickstop Mini Mart Ras Al Khaimah,5499,Ras Al Khaimah,Ras Al Khaimah,pos,blended,225,,S+0,2020-03-27
+M049,Appforge Studio,5817,Dubai,Dubai,ecom,blended,300,,S+1,2021-12-18
+M050,Boxfresh Meal Plans,5968,Dubai,Dubai,ecom,blended,300,,S+0,2022-04-03
+M051,Souqline Marketplace,5262,Dubai,Dubai,ecom,blended,225,,S+0,2023-04-26
+M052,Encore Tickets Hub,7922,Dubai,Dubai,ecom,blended,200,,S+1,2021-05-12
+M053,Highway Car Rental,7512,Dubai,Dubai,pos,ic++,200,30,S+1,2019-08-23
+M054,Peak Fitness Club,7997,Dubai,Dubai,pos,ic++,200,30,S+0,2023-05-30
+M055,Morning Crumb Bakery Khor Fakkan,5462,Khor Fakkan,Sharjah,pos,ic++,225,60,S+0,2020-12-06
+M056,Inkwell Books,5942,Fujairah,Fujairah,pos,blended,225,,S+1,2022-05-28
+M057,Lanternfish Aquarium Store,5999,Ajman,Ajman,pos,blended,125,,S+1,2021-03-14
+M058,Oakhouse Furniture Ajman,5712,Ajman,Ajman,pos,ic++,200,50,S+1,2026-11-26
+M059,Kitebox Toys Ras Al Khaimah,5945,Ras Al Khaimah,Ras Al Khaimah,pos,ic++,200,30,S+0,2023-08-16
+M060,Pebble Lane Stationery,5999,Sharjah,Sharjah,pos,blended,150,,S+0,2023-12-22

@@ -1,0 +1,6 @@
+merchant_id,name,mcc,channel,mdr_pct,reserve_pct
+DUNEBROOK000012,"Dunebrook Markets, store 12",5411,POS,1.10,0
+FURNSHOW0000003,Furniture showroom,5712,POS,1.60,0
+TRAVELWEB000001,Online travel agency,4722,ONLINE,2.30,10
+HOTELBAY0000002,Beach hotel,7011,POS,1.90,0
+PETROLST0000008,Petrol station,5541,POS,0.80,0

@@ -1,0 +1,16 @@
+term_id,item,applies_to,value,unit,valid_from,valid_to,note
+K01,MDR,"UAE debit and prepaid, store",0.95,%,2026-04-01,2026-10-14,Any card issued in the UAE that is not a credit card
+K02,MDR,"UAE debit and prepaid, store",0.85,%,2026-10-15,,New rate after the six-month volume review
+K03,MDR,"UAE credit, store",1.60,%,2026-04-01,,
+K04,MDR,"International, store",2.30,%,2026-04-01,,Any card issued outside the UAE
+K05,MDR,"UAE debit and prepaid, online",1.20,%,2026-04-01,,
+K06,MDR,"UAE credit, online",1.85,%,2026-04-01,,
+K07,MDR,"International, online",2.60,%,2026-04-01,,
+K08,MDR base,all groups,,,2026-04-01,,"Sales only, by sale date. A refund carries no MDR, and the MDR of the original sale is not returned"
+K09,Online authorisation fee,each online sale,0.10,AED,2026-04-01,,
+K10,Terminal rental,each terminal in use on the last day of the month,45.00,AED per month,2026-04-01,,No charge for the month in which a terminal is returned
+K11,Chargeback fee,"each case, once",75.00,AED,2026-04-01,,
+K12,PCI programme fee,account,149.00,AED per month,2026-04-01,,Waived until 31 March 2027
+K13,VAT,fees,5,%,2026-04-01,,"On the total of fees, rounded to the fils"
+K14,Rolling reserve,online sales,5,%,2026-04-01,,"Held for 90 days, then released. Money of the merchant, not a fee"
+K15,Objections,statement,60,days,2026-04-01,,From the statement date

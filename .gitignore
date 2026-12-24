@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*
+# database built by sql/build_db.py
+sql/practice.sqlite
