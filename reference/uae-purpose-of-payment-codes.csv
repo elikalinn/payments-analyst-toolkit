@@ -1,0 +1,118 @@
+code,group,meaning,payer,payee,cross_border_only,aani
+SAL,Salary and staff,Salary,Company,Person,,Varies
+SAA,Salary and staff,Salary advance,Company,Person,,Varies
+BON,Salary and staff,Bonus,Company,Person,,Yes
+OVT,Salary and staff,Overtime,Company,Person,,Yes
+ALW,Salary and staff,Allowance,Company,Person,,Yes
+COM,Salary and staff,Commission paid to a person,Company,Person,,Yes
+COP,Salary and staff,Compensation,Company,Person,,Yes
+LAS,Salary and staff,Leave salary,Company,Person,,Varies
+TKT,Salary and staff,"Tickets, for example the yearly flight home",Company,Person,,Yes
+EOS,Salary and staff,"End of service, final settlement",Company,Person,,Varies
+AES,Salary and staff,Advance on the end-of-service payment,Company,Person,,Varies
+PEN,Salary and staff,Pension,Company,Person,,Varies
+FAM,"Family, home and personal money","Family support, money sent home by a worker",Person,Person,,Yes
+TOF,"Family, home and personal money","Transfer between persons, natural or legal, with no closer code",Anyone,Anyone,,Yes
+OAT,"Family, home and personal money",Transfer to your own account at another bank,Anyone,Anyone,,Yes
+RNT,"Family, home and personal money",Rent,Anyone,Anyone,,Yes
+EDU,"Family, home and personal money",Educational support,Anyone,Anyone,,Yes
+UTL,"Family, home and personal money",Utility bill,Anyone,Company,,Yes
+CRP,"Family, home and personal money",Payment of a credit card,Person,Card account,,Varies
+CHC,"Family, home and personal money",Charity and aid,Anyone,Company,,Yes
+PIN,"Family, home and personal money",Personal investment,Person,Company,,Yes
+GDI,Goods,"Goods bought: the UAE side pays for an import, CIF value",,,,Yes
+GDE,Goods,"Goods sold: the UAE side is paid for an export or re-export, FOB value",,,,Yes
+GDS,Goods,"Goods bought or sold. Older code, see ""Codes that were withdrawn""",Anyone,Anyone,,Varies
+TCP,Goods,"Trade credit or prepayment, payable",,,yes,Varies
+TCR,Goods,"Trade credit or prepayment, receivable",,,yes,Varies
+GMS,Goods,"Processing, repair and maintenance of goods that belong to somebody else",Anyone,Anyone,,Yes
+ITS,Services,"Computer services: software, licences to use it, support, hosting, data processing",Anyone,Anyone,,Yes
+IFS,Services,"Information services: databases, news, search, single subscriptions",Anyone,Anyone,,Yes
+PMS,Services,"Legal, accounting, audit, consulting, management fees, advertising, market research",Anyone,Anyone,,Varies
+TTS,Services,"Technical and other business services: engineering, architecture, equipment hire, cleaning, security, translation, estate agents",Anyone,Anyone,,Varies
+RDS,Services,Research and development,Anyone,Anyone,,Varies
+IPC,Services,Royalties and franchise fees; licences to copy or distribute,Anyone,Anyone,,Varies
+TCS,Services,"Telecommunication: calls, internet access, roaming",Anyone,Anyone,,Varies
+INS,Services,"Insurance and reinsurance, brokers included",Anyone,Anyone,,Yes
+MCR,Services,"Refund of a claim, for example medical or motor insurance",Company,Anyone,,Yes
+FIS,Services,"Fees for financial services: guarantees, letters of credit, custody, clearing",Anyone,Anyone,,Yes
+SCO,Services,"Construction, installation, building repairs",Anyone,Anyone,,Varies
+STR,Services,"Travel: hotels, tour operators, treatment and study abroad",Anyone,Anyone,,Yes
+PRS,Services,"Education, health, culture and sport services; memberships",Anyone,Anyone,,Varies
+ATS,Services,Air transport of people and cargo,Anyone,Anyone,,Yes
+STS,Services,Sea transport of people and cargo,Anyone,Anyone,,Yes
+OTS,Services,"Road, pipeline, post and courier",Anyone,Anyone,,Varies
+ACM,Services,Agency commission between companies,Company,Company,,Yes
+PPL,Property and leasing,"Purchase of property in the UAE by a non-resident, or its sale",,,yes,Varies
+PPA,Property and leasing,"Purchase of property abroad by a UAE resident, or its sale",,,yes,No
+PRR,Property and leasing,Profit or rent on real estate,Company,Anyone,,Varies
+LEL,Property and leasing,"Financial lease in the UAE, agreed between a resident and a non-resident",,,yes,Varies
+LEA,Property and leasing,"Financial lease abroad, agreed between a non-resident and a resident",,,yes,No
+LND,"Loans, deposits and bank accounts",Loan paid out,Bank,Anyone,,Varies
+EMI,"Loans, deposits and bank accounts",Monthly instalment of a loan,Anyone,Bank,,Yes
+LIP,"Loans, deposits and bank accounts",Interest on a loan,Anyone,Bank,,Yes
+LNC,"Loans, deposits and bank accounts",Charges of a loan,Anyone,Bank,,Yes
+SLL,"Loans, deposits and bank accounts","Loan taken from abroad or its repayment, up to a year",,,yes,No
+LLL,"Loans, deposits and bank accounts","Loan taken from abroad or its repayment, over a year",,,yes,No
+SLA,"Loans, deposits and bank accounts","Loan given to a non-resident or its repayment, up to a year",,,yes,Varies
+LLA,"Loans, deposits and bank accounts","Loan given to a non-resident or its repayment, over a year",,,yes,Varies
+IOL,"Loans, deposits and bank accounts",Interest on loans between companies that are not related,Bank,Anyone,,Varies
+IOD,"Loans, deposits and bank accounts",Interest on deposits,Bank,Anyone,,Varies
+POD,"Loans, deposits and bank accounts",Placement of a deposit,,,,Varies
+AFA,"Loans, deposits and bank accounts",A resident's own account abroad: money in or out,,,yes,No
+AFL,"Loans, deposits and bank accounts",A non-resident's personal account in the UAE: money in or out,,,yes,Varies
+UFP,"Loans, deposits and bank accounts",Placement of unclaimed funds,,,,Varies
+POS,"Cards, wallets and merchant money",Acquirer pays a merchant for card sales,Bank,Company,,Varies
+CCP,"Cards, wallets and merchant money",Payment of a corporate card,Company,Card account,,Varies
+DCP,"Cards, wallets and merchant money",Payment to a prepaid or personalised debit card,Anyone,Card account,,Varies
+SVI,"Cards, wallets and merchant money",Stored value card: cash-in,Anyone,Bank,,Varies
+SVO,"Cards, wallets and merchant money",Stored value card: cash-out,Bank,Anyone,,Varies
+SVP,"Cards, wallets and merchant money",Stored value card: payment,Anyone,Anyone,,Varies
+MWI,"Cards, wallets and merchant money",Mobile wallet: cash-in,Anyone,Bank,,Varies
+MWO,"Cards, wallets and merchant money",Mobile wallet: cash-out,Bank,Anyone,,Varies
+MWP,"Cards, wallets and merchant money",Mobile wallet: payment,Anyone,Anyone,,Varies
+CIN,"Shares, funds, bonds and derivatives",Commercial investment,Company,Company,,Varies
+IPO,"Shares, funds, bonds and derivatives",Subscription to a share offering,Anyone,Bank,,Yes
+POR,"Shares, funds, bonds and derivatives",Refund of a subscription,Bank,Anyone,,Varies
+DIV,"Shares, funds, bonds and derivatives",Dividend paid out by a financial institution,Bank,Anyone,,Yes
+DOE,"Shares, funds, bonds and derivatives",Dividend from a company that is not related,Company,Anyone,,Varies
+FSL,"Shares, funds, bonds and derivatives","Shares of a UAE company, holding under 10%",,,yes,Varies
+FSA,"Shares, funds, bonds and derivatives","Shares of a foreign company, holding under 10%",,,yes,No
+FIL,"Shares, funds, bonds and derivatives","Fund units, UAE fund",,,yes,Varies
+FIA,"Shares, funds, bonds and derivatives","Fund units, foreign fund",,,yes,No
+ISH,"Shares, funds, bonds and derivatives",Income on fund units,Company,Anyone,,Varies
+DSL,"Shares, funds, bonds and derivatives","Securities of a UAE issuer, up to a year",,,yes,Varies
+DLL,"Shares, funds, bonds and derivatives","Securities of a UAE issuer, over a year",,,yes,Varies
+DSA,"Shares, funds, bonds and derivatives","Securities of a foreign issuer, up to a year",,,yes,No
+DLA,"Shares, funds, bonds and derivatives","Securities of a foreign issuer, over a year",,,yes,No
+ISS,"Shares, funds, bonds and derivatives",Interest on securities up to a year,Company,Anyone,,Varies
+ISL,"Shares, funds, bonds and derivatives",Interest on securities over a year,Company,Anyone,,Varies
+RLS,"Shares, funds, bonds and derivatives",Repo on securities of a UAE issuer,,,yes,Varies
+RFS,"Shares, funds, bonds and derivatives",Repo on foreign securities,,,yes,No
+FDL,"Shares, funds, bonds and derivatives",Financial derivatives of a UAE resident,,,yes,Varies
+FDA,"Shares, funds, bonds and derivatives",Financial derivatives of a non-resident,,,yes,No
+PIP,"Shares, funds, bonds and derivatives","Profit on Islamic products, for example sukuk",Company,Anyone,,Varies
+IRP,"Shares, funds, bonds and derivatives",Interest rate swap: payment,Anyone,Anyone,,Varies
+IRW,"Shares, funds, bonds and derivatives",Interest rate swap: unwind,Anyone,Anyone,,Varies
+PRP,"Shares, funds, bonds and derivatives",Profit rate swap: payment,Anyone,Anyone,,Varies
+PRW,"Shares, funds, bonds and derivatives",Profit rate swap: unwind,Anyone,Anyone,,Varies
+IGT,Money inside a group of companies,Transfer inside a group,Company or bank,Company or bank,,Yes
+IGD,Money inside a group of companies,Dividend inside a group,Company,Company,,Varies
+IID,Money inside a group of companies,Interest on debt inside a group,Company,Company,,Varies
+CEL,Money inside a group of companies,Share capital put into a UAE company or branch by a non-resident,,,yes,Varies
+CEA,Money inside a group of companies,Share capital put into a foreign company or branch by a resident,,,yes,No
+LDL,Money inside a group of companies,Loan from a foreign owner to its UAE company,,,,Varies
+LDS,Money inside a group of companies,"Bonds, the same relation as LDL",,,,Varies
+DIL,Money inside a group of companies,"Loans, securities and deposits inside a group, UAE company",,,yes,Varies
+DLF,Money inside a group of companies,Loan from a UAE owner to its company abroad,,,,No
+DSF,Money inside a group of companies,"Bonds, the same relation as DLF",,,,No
+DIF,Money inside a group of companies,"Loans, securities and deposits inside a group, foreign company",,,yes,No
+RDL,Money inside a group of companies,Reverse: a company abroad lends to its UAE owner,,,,Varies
+RDA,Money inside a group of companies,Reverse: a UAE company lends to its foreign owner,,,,No
+REL,Money inside a group of companies,Reverse: a company abroad buys shares of its UAE owner,,,,Varies
+REA,Money inside a group of companies,Reverse: a UAE company buys shares of its foreign owner,,,,No
+TAX,Government and tax,VAT and excise paid to the Federal Tax Authority,Anyone,Tax authority,,No
+XAT,Government and tax,Tax refund,,,,No
+GRI,Government and tax,"Government income and transfers: import duty, taxes, social contributions, grants",Company,Anyone,,Yes
+GOS,Government and tax,"Embassies, consulates, international organisations",Anyone,Anyone,,Yes
+REG,Government and tax,Registration penalty,,,,No

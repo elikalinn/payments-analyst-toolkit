@@ -1,0 +1,112 @@
+code,title,sector,uae_segment,note,to_confirm,page
+9211,"Court Costs, Including Alimony and Child Support","Government, utilities and telecom",Government and Utilities,,,
+9222,Fines,"Government, utilities and telecom",Government and Utilities,,,https://elikalinn.com/mcc/9222-fines/
+9223,Bail and Bond Payments,"Government, utilities and telecom",Government and Utilities,,,
+9311,Tax Payments,"Government, utilities and telecom",Government and Utilities,,,https://elikalinn.com/mcc/9311-tax-and-customs-payments/
+9399,Government Services (Not Elsewhere Classified),"Government, utilities and telecom",Government and Utilities,Use only when no specific code fits,,https://elikalinn.com/mcc/9399-government-services/
+9402,Postal Services – Government Only,"Government, utilities and telecom",Government and Utilities,,,
+9405,U.S. Federal Government Agencies or Departments,"Government, utilities and telecom",Government and Utilities,"Visa reserves it for a US federal programme; the notice uses Mastercard's wording, ""Intra-Government Purchases – Government Only""",,
+4900,"Utilities – Electric, Gas, Water, and Sanitary","Government, utilities and telecom",Government and Utilities,Mastercard and the notice add heating oil,,https://elikalinn.com/mcc/4900-utilities/
+4814,"Telecommunication Services, including Local and Long-Distance Calls, Credit Card Calls … and Fax Services","Government, utilities and telecom",Government and Utilities,"Notice: ""Telecom including Prepaid/Recurring Phone Services""",,https://elikalinn.com/mcc/4814-telecom-services/
+4816,Computer Network/Information Services,"Government, utilities and telecom",Government and Utilities,Card-absent sales of cyberlocker access are high risk for Visa and need Mastercard registration,,https://elikalinn.com/mcc/4814-telecom-services/
+4899,"Cable, Satellite and Other Pay Television/Radio/Streaming Services","Government, utilities and telecom",Government and Utilities,Visa's title includes streaming; Mastercard's 2024 title does not,,https://elikalinn.com/mcc/4814-telecom-services/
+4812,Telecommunication Equipment and Telephone Sales,"Government, utilities and telecom",General,Phone shops are not telecom services,,https://elikalinn.com/mcc/4814-telecom-services/
+4111,"Local and Suburban Commuter Passenger Transportation, Including Ferries",Transport and travel,Government and Utilities,Not in the notice's Transport segment. Visa: a deferred authorisation may follow within 4 days (24 hours for other MCCs),,https://elikalinn.com/mcc/4111-4112-metro-ferry-and-rail/
+4112,Passenger Railways,Transport and travel,Government and Utilities,Same 4-day deferred authorisation at Visa,,https://elikalinn.com/mcc/4111-4112-metro-ferry-and-rail/
+4121,Taxicabs and Limousines,Transport and travel,Government and Utilities,Visa allows the cleared amount to exceed the authorised one by up to 20%,,https://elikalinn.com/mcc/4121-taxis-and-limousines/
+4131,Bus Lines,Transport and travel,Government and Utilities,Same 4-day deferred authorisation at Visa,,https://elikalinn.com/mcc/4131-bus-lines/
+4784,Tolls and Bridge Fees,Transport and travel,Transport,,,https://elikalinn.com/mcc/4784-tolls-and-bridge-fees/
+7523,"Parking Lots, Parking Meters and Garages",Transport and travel,Transport,,,https://elikalinn.com/mcc/7523-parking/
+4789,Transportation Services (Not Elsewhere Classified),Transport and travel,General,,,
+4511,Airlines and Air Carriers (Not Elsewhere Classified),Transport and travel,General,For airlines without their own code,,https://elikalinn.com/mcc/4511-airlines/
+3000-3350,"Airlines, merchant-specific codes",Transport and travel,General,"In Visa's list: 3026 Emirates, 3034 Etihad Airways, 3070 flydubai, 3136 Qatar Airways, 3236 Air Arabia. An airline with its own code uses it for all core sales; Mastercard requires an abbreviated airline name",,https://elikalinn.com/mcc/4511-airlines/
+4582,"Airports, Flying Fields, and Airport Terminals",Transport and travel,General,Shops and restaurants in a terminal use their own codes,,
+4722,Travel Agencies and Tour Operators,Transport and travel,General,Visa 13.1: after a cancellation the issuer waits 30 days before disputing,,https://elikalinn.com/mcc/4722-travel-agencies-and-tour-operators/
+4411,Steamship and Cruise Lines,Transport and travel,General,Mastercard: Cruise Lines,,https://elikalinn.com/mcc/4411-cruise-lines/
+3351-3500,"Car rental agencies, merchant-specific codes",Transport and travel,General,,,https://elikalinn.com/mcc/7512-car-rental/
+7512,Automobile Rental Agency,Transport and travel,General,Visa tolerance: the greater of 15% or USD 75 above the authorisation,,https://elikalinn.com/mcc/7512-car-rental/
+7513,Truck and Utility Trailer Rentals,Transport and travel,General,"Vans and trucks, short rental or long lease. An estimated Visa approval lasts 30 days",,https://elikalinn.com/mcc/7513-7519-truck-trailer-and-motor-home-rental/
+7519,Motor Home and Recreational Vehicle Rentals,Transport and travel,General,Campers. An estimated Visa approval lasts 10 days,,https://elikalinn.com/mcc/7513-7519-truck-trailer-and-motor-home-rental/
+4457,Boat Rentals and Leasing,Transport and travel,General,"Boats, jet skis and yachts without a crew",,https://elikalinn.com/mcc/4457-4468-boat-rental-and-marinas/
+4468,"Marinas, Marine Service, and Supplies",Transport and travel,General,Fuel sold through the marina without its own agreement stays here and loses the petrol rate,,https://elikalinn.com/mcc/4457-4468-boat-rental-and-marinas/
+3501-3999,"Lodging, merchant-specific codes",Transport and travel,General,,,https://elikalinn.com/mcc/7011-hotels-and-holiday-homes/
+7011,"Lodging – Hotels, Motels, Resorts, Central Reservation Services (Not Elsewhere Classified)",Transport and travel,General,A hotel restaurant or shop with its own name and till gets its own code,,https://elikalinn.com/mcc/7011-hotels-and-holiday-homes/
+5541,Service Stations (With or without Ancillary Services),Fuel and motoring,Petrol,,,https://elikalinn.com/mcc/5541-service-stations/
+5542,Automated Fuel Dispensers,Fuel and motoring,Petrol,"Mandatory for pay-at-pump; the forecourt shop uses its own code. Visa: completion within 2 hours in the text, though its table marks the message as not required in the UAE; no incremental authorisation. Mastercard: advice within 60 minutes (details: https://elikalinn.com/guides/card-payments-for-fuel-stations-uae/)",,https://elikalinn.com/mcc/5542-automated-fuel-dispensers/
+5552,Electric Vehicle Charging,Fuel and motoring,General,"Not in the notice's Petrol segment, which names 5541 and 5542 only",,https://elikalinn.com/mcc/5552-electric-vehicle-charging/
+5511,"Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing",Fuel and motoring,General,,,https://elikalinn.com/mcc/5511-car-dealers/
+5521,"Car and Truck Dealers (Used Only) Sales, Service, Repairs, Parts, and Leasing",Fuel and motoring,General,,,https://elikalinn.com/mcc/5511-car-dealers/
+5533,Automotive Parts and Accessories Stores,Fuel and motoring,General,,,
+7542,Car Washes,Fuel and motoring,General,,,
+8211,Elementary and Secondary Schools,"Education, health and charity",Education,,,https://elikalinn.com/mcc/8211-schools-and-nurseries/
+8220,"Colleges, Universities, Professional Schools, and Junior Colleges","Education, health and charity",Education,,,https://elikalinn.com/mcc/8299-courses-and-training-centres/
+8241,Correspondence Schools,"Education, health and charity",Education,,,https://elikalinn.com/mcc/8299-courses-and-training-centres/
+8244,Business and Secretarial Schools,"Education, health and charity",Education,,,https://elikalinn.com/mcc/8299-courses-and-training-centres/
+8249,Vocational and Trade Schools,"Education, health and charity",Education,,,https://elikalinn.com/mcc/8299-courses-and-training-centres/
+8299,Schools and Educational Services (Not Elsewhere Classified),"Education, health and charity",Education,,,https://elikalinn.com/mcc/8299-courses-and-training-centres/
+8011,Doctors and Physicians (Not Elsewhere Classified),"Education, health and charity",General,,,https://elikalinn.com/mcc/8011-doctors-and-dentists/
+8021,Dentists and Orthodontists,"Education, health and charity",General,,,https://elikalinn.com/mcc/8011-doctors-and-dentists/
+8062,Hospitals,"Education, health and charity",General,,,https://elikalinn.com/mcc/8062-hospitals/
+8099,Medical Services and Health Practitioners (Not Elsewhere Classified),"Education, health and charity",General,,,https://elikalinn.com/mcc/8099-therapists-and-health-services/
+5912,Drug Stores and Pharmacies,"Education, health and charity",General,"Card-absent sales: Visa high-integrity risk (in CEMEA only for non-domestic sales), Mastercard registration",,https://elikalinn.com/mcc/5912-pharmacies/
+8398,Charitable Social Service Organizations,"Education, health and charity",Charity,0.65% capped at AED 1.00,,https://elikalinn.com/mcc/8398-charities-and-donations/
+8661,Religious Organizations,"Education, health and charity",Charity,0.65% capped at AED 1.00,,https://elikalinn.com/mcc/8398-charities-and-donations/
+6513,Real Estate Agents and Managers,"Property, finance and money",Real Estate,"Mastercard and the notice: ""– Rentals"". Visa: rents, management fees, deposits; rentals under a month go to 7011; mortgage payments and purchases are excluded",,https://elikalinn.com/mcc/6513-real-estate-agents-and-rent/
+6051,"Non-Financial Institutions – Foreign Currency, Liquid and Cryptocurrency Assets …, Money Orders (Not Money Transfer) …, Travelers Cheques, and Debt Repayment","Property, finance and money",Exchange Houses,"Notice: licensed exchange houses (currency, money orders and remittances, travellers cheques), not wire transfers. Mastercard: ""Quasi Cash: Merchant""; crypto merchants need registration",,https://elikalinn.com/mcc/6051-exchange-houses-and-quasi-cash/
+4829,Money Transfer,"Property, finance and money",General,"Visa: transfers by electronic funds transfer, wire, remittance or original credit. The AED 2.00 fee belongs to 6051 only",,https://elikalinn.com/mcc/4829-money-transfer/
+6010,Financial Institutions – Manual Cash Disbursements,"Property, finance and money",General as written,Mandatory for counter cash. The notice does not mention cash; confirm how your scheme and switch apply it,yes,https://elikalinn.com/mcc/6010-6011-cash-at-bank-and-atm/
+6011,Financial Institutions – Automated Cash Disbursements,"Property, finance and money",General as written,ATM cash only; other sales at an ATM use their own code,yes,https://elikalinn.com/mcc/6010-6011-cash-at-bank-and-atm/
+6012,"Financial Institutions – Merchandise, Services, and Debt Repayment","Property, finance and money",General,Quasi-cash and crypto purchases use 6051 or 6012; Visa requires special condition indicator 7 for crypto,,https://elikalinn.com/mcc/6012-bank-services-and-debt-repayment/
+6540,Non-Financial Institutions – Stored Value Card Purchase/Load,"Property, finance and money",General,"Mastercard: ""Funding Transactions""",,https://elikalinn.com/mcc/6540-wallet-top-ups-and-gift-cards/
+6211,Security Brokers/Dealers,"Property, finance and money",General,"Card-absent trading platforms: Visa high-integrity risk, Mastercard registration",,
+6300,"Insurance Sales, Underwriting, and Premiums","Property, finance and money",General,,,https://elikalinn.com/mcc/6300-insurance/
+5411,Grocery Stores and Supermarkets,Food and grocery,General,,,https://elikalinn.com/mcc/5411-grocery-stores-and-supermarkets/
+5499,Miscellaneous Food Stores – Convenience Stores and Specialty Markets,Food and grocery,General,,,https://elikalinn.com/mcc/5499-convenience-stores-and-speciality-food/
+5462,Bakeries,Food and grocery,General,,,
+5300,Wholesale Clubs,Food and grocery,General,"Describes how the merchant sells, not what",,https://elikalinn.com/mcc/5311-department-and-discount-stores/
+5812,Eating Places and Restaurants,Food and grocery,General,"Visa (CEMEA): cleared amount may exceed the authorisation by up to 20%. Mastercard: no tip after chip and PIN, a tap or an online payment (details: https://elikalinn.com/guides/card-payments-for-restaurants-and-delivery-uae/)",,https://elikalinn.com/mcc/5812-eating-places-and-restaurants/
+5814,Fast Food Restaurants,Food and grocery,General,As 5812,,https://elikalinn.com/mcc/5814-fast-food-restaurants/
+5811,Caterers,Food and grocery,General,No 20% Visa tolerance in the UAE; own Mastercard credit rate of 1.00%,,https://elikalinn.com/mcc/5811-caterers/
+5813,"Drinking Places (Alcoholic Beverages) – Bars, Taverns, Nightclubs, Cocktail Lounges, and Discotheques",Food and grocery,General,Visa 20% tolerance. UAE press has reported Islamic banks blocking cards at bars,yes,https://elikalinn.com/mcc/5813-bars-and-nightclubs/
+5921,"Package Stores – Beer, Wine, and Liquor",Food and grocery,General,"Same rate as 5411; the difference is the block on some Islamic cards, not the fee",yes,
+5311,Department Stores,Retail,General,,,https://elikalinn.com/mcc/5311-department-and-discount-stores/
+5309,Duty Free Stores,Retail,General,,,https://elikalinn.com/mcc/5309-duty-free-stores/
+5200,Home Supply Warehouse Stores,Retail,General,,,https://elikalinn.com/mcc/5200-home-improvement-stores/
+5712,"Furniture, Home Furnishings, and Equipment Stores, Except Appliances",Retail,General,,,https://elikalinn.com/mcc/5712-furniture-stores/
+5722,Household Appliance Stores,Retail,General,,,
+5732,Electronics Stores,Retail,General,Mastercard: Electronic Sales,,https://elikalinn.com/mcc/5732-electronics-stores/
+5651,Family Clothing Stores,Retail,General,,,https://elikalinn.com/mcc/5651-clothing-stores/
+5691,Men's and Women's Clothing Stores,Retail,General,,,https://elikalinn.com/mcc/5651-clothing-stores/
+5661,Shoe Stores,Retail,General,,,https://elikalinn.com/mcc/5651-clothing-stores/
+5699,Miscellaneous Apparel and Accessory Shops,Retail,General,,,https://elikalinn.com/mcc/5651-clothing-stores/
+5944,"Jewelry Stores, Watches, Clocks, and Silverware Stores",Retail,General,,,https://elikalinn.com/mcc/5944-jewellery-and-watches/
+5977,Cosmetic Stores,Retail,General,,,
+5941,Sporting Goods Stores,Retail,General,,,
+5945,"Hobby, Toy, and Game Shops",Retail,General,,,
+5942,Book Stores,Retail,General,,,https://elikalinn.com/mcc/5942-book-stores/
+5992,Florists,Retail,General,Mastercard consumer credit 1.00%. A flower shop in a hotel takes this code too,,https://elikalinn.com/mcc/5992-florists/
+5993,Cigar Stores and Stands,Retail,General,"Card-absent: Visa high-integrity risk (in CEMEA only for non-domestic sales), Mastercard registration. Islamic banks' practice varies",yes,
+5999,Miscellaneous and Specialty Retail Shops,Retail,General,Only when no specific code fits,,https://elikalinn.com/mcc/5999-miscellaneous-codes/
+5262,Marketplaces,Retail,General,"Online marketplaces selling several lines, registered with Visa. Not in Mastercard's 2024 booklet; its June 2026 processing rules name the code only in the section for Australia",,https://elikalinn.com/mcc/5262-marketplaces-and-payment-facilitators/
+7832,Motion Picture Theaters,Leisure and personal services,General,,,
+7922,Ticket Agencies and Theatrical Producers (Except Motion Pictures),Leisure and personal services,General,Visa 13.1: for third-party event tickets the issuer waits 30 days after a cancellation,,https://elikalinn.com/mcc/7922-event-tickets/
+7991,Tourist Attractions and Exhibits,Leisure and personal services,General,,,
+7996,"Amusement Parks, Circuses, Carnivals, and Fortune Tellers",Leisure and personal services,General,,,
+7997,"Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses",Leisure and personal services,General,,,https://elikalinn.com/mcc/7997-gyms-and-clubs/
+7230,Beauty and Barber Shops,Leisure and personal services,General,Visa 20% tolerance,,https://elikalinn.com/mcc/7230-7298-salons-and-spas/
+7298,Health and Beauty Spas,Leisure and personal services,General,Visa 20% tolerance,,https://elikalinn.com/mcc/7230-7298-salons-and-spas/
+7273,Dating Services,Leisure and personal services,General,Card-absent: Visa high-integrity risk,,
+1711,"Heating, Plumbing, and Air Conditioning Contractors",Services and contractors,General,A workshop that only repairs cooling systems is 7623,,https://elikalinn.com/mcc/1711-air-conditioning-and-plumbing/
+7311,Advertising Services,Services and contractors,General,Mastercard commercial cards 0.80% in place of 2.00%,,https://elikalinn.com/mcc/7311-advertising-services/
+7372,"Computer Programming, Data Processing, and Integrated Systems Design Services",Services and contractors,General,"Work done to order; hosting is 4816, finished software 5817",,https://elikalinn.com/mcc/7372-it-services-and-software-development/
+7399,Business Services (Not Elsewhere Classified),Services and contractors,General,Compulsory for a registered service that charges a company's card and pays its supplier,,https://elikalinn.com/mcc/7399-business-services-and-b2b-payments/
+5815,"Digital Goods Media – Books, Movies, Digital artwork/images, Music","Digital, direct marketing and high risk",General,,,https://elikalinn.com/mcc/5815-digital-books-films-and-music/
+5816,Digital Goods – Games,"Digital, direct marketing and high risk",General,Skill-game wagering: Visa high-integrity risk,,https://elikalinn.com/mcc/5816-games-and-in-app-purchases/
+5817,Digital Goods – Applications (Excludes Games),"Digital, direct marketing and high risk",General,,,https://elikalinn.com/mcc/5817-5818-apps-and-software/
+5818,Digital Goods – Large Digital Goods Merchant,"Digital, direct marketing and high risk",General,Mastercard: Digital Goods: Multi-Category,,https://elikalinn.com/mcc/5817-5818-apps-and-software/
+5968,Direct Marketing – Continuity/Subscription Merchant,"Digital, direct marketing and high risk",General,"Negative-option billing: Visa high-integrity risk, Mastercard registration",,https://elikalinn.com/mcc/5968-subscriptions/
+5964,Direct Marketing – Catalog Merchant,"Digital, direct marketing and high risk",General,Only if the customer cannot buy face to face anywhere,,https://elikalinn.com/mcc/5964-5969-direct-marketing/
+5969,Direct Marketing – Other Direct Marketers (Not Elsewhere Classified),"Digital, direct marketing and high risk",General,An online shop does not belong here: it takes the code of its goods,,https://elikalinn.com/mcc/5964-5969-direct-marketing/
+5967,Adult Content and Services,"Digital, direct marketing and high risk",General,"Mastercard's title is ""Direct Marketing: Inbound Telemarketing Merchants""; both schemes treat card-absent use as high risk",,
+7995,"Betting, including Lottery Tickets, Casino Gaming Chips, Off-Track Betting, Wagers at Race Tracks and games of chance …","Digital, direct marketing and high risk",General,Online gambling must use 7995 for every transaction; Mastercard registration; blocked on some Islamic cards,yes,
+9406,Government-Owned Lotteries (Non-U.S. region),"Digital, direct marketing and high risk",General,Mastercard registration,,

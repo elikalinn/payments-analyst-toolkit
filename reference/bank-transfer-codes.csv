@@ -1,0 +1,416 @@
+code,iso_name,iso_sets,meaning,who_acts,page
+AACR,Already accepted RTP,refusal of a recall,,,
+AB01,Aborted clearing timeout,reason of a rejection or status,The clearing of the payment was stopped because an answer did not come in time,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/tm01-cut-off-time/
+AB02,Aborted clearing fatal error,reason of a rejection or status,The clearing was stopped by a serious technical error,Your bank: ask it what happened,
+AB03,Aborted settlement timeout,reason of a rejection or status,The settlement was stopped because an answer did not come in time,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/tm01-cut-off-time/
+AB04,Aborted settlement fatal error,reason of a rejection or status,The settlement was stopped by a serious technical error,Your bank: ask it what happened,
+AB05,Timeout creditor agent,reason of a rejection or status,The beneficiary's bank did not answer in time,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/tm01-cut-off-time/
+AB06,Timeout instructed agent,reason of a rejection or status,A bank in the chain did not answer in time,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/tm01-cut-off-time/
+AB07,Offline agent,reason of a rejection or status,A bank in the chain is offline,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cnor-dnor-bank-not-registered/
+AB08,Offline creditor agent,reason of a rejection or status,The beneficiary's bank is offline,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cnor-dnor-bank-not-registered/
+AB09,Error creditor agent,reason of a rejection or status,The payment stopped because of an error at the beneficiary's bank,Your bank: ask it what happened,
+AB10,Error instructed agent,reason of a rejection or status,The payment stopped because of an error at a bank in the chain,Your bank: ask it what happened,
+AB11,Timeout debtor agent,reason of a rejection or status,The payer's bank did not answer in time,Your bank: ask it what happened,
+AB12,Invalid concurrent batch,reason of a rejection or status,,,
+AB13,Invalid routing code utilised,reason of a rejection or status,,,
+AB15,Invalid account number for settlement type,reason of a rejection or status,,,
+AB21,Invalid settlement agreement number specified,reason of a rejection or status,,,
+AB26,Invalid batch settlement instruction,reason of a rejection or status,,,
+AC01,Incorrect account number,reason of a rejection or status; reason of a return,The account number or IBAN is wrong or in the wrong format,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac01-ac03-wrong-account-number-or-iban/
+AC02,Invalid debtor account number,reason of a rejection or status; reason of a return; reason of a recall,The number of the paying account is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac02-ac05-problem-with-the-paying-account/
+AC03,Invalid creditor account number,reason of a rejection or status; reason of a return; reason of a recall,The beneficiary's account number is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac01-ac03-wrong-account-number-or-iban/
+AC04,Closed account number,reason of a rejection or status; reason of a return; refusal of a recall,The account is closed,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac04-ac07-closed-account/
+AC05,Closed debtor account number,reason of a rejection or status,The paying account is closed,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac02-ac05-problem-with-the-paying-account/
+AC06,Blocked account,reason of a rejection or status; reason of a return,"The account is blocked, so nothing can be posted to it","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac06-am07-blocked-account/
+AC07,Closed creditor account number,reason of a rejection or status; reason of a return,The beneficiary's account is closed,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac04-ac07-closed-account/
+AC08,Invalid branch code,reason of a rejection or status,The branch code is wrong or missing,"The payer, who corrects the instruction or decides",
+AC09,Invalid account currency,reason of a rejection or status,The currency of the account is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am03-am11-ac09-currency-not-accepted/
+AC10,Invalid debtor account currency,reason of a rejection or status,The currency of the paying account is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am03-am11-ac09-currency-not-accepted/
+AC11,Invalid creditor account currency,reason of a rejection or status,The currency of the beneficiary's account is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am03-am11-ac09-currency-not-accepted/
+AC12,Invalid account type,reason of a rejection or status,The type of the account is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac13-ac14-ac16-account-type/
+AC13,Invalid debtor account type,reason of a rejection or status; reason of a return,The type of the paying account does not fit this payment,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac13-ac14-ac16-account-type/
+AC14,Invalid agent [reason of a return] / Invalid creditor account type [reason of a rejection or status],reason of a rejection or status; reason of a return,The type of the beneficiary's account does not fit this payment. In one set the code means a wrong bank,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac13-ac14-ac16-account-type/
+AC15,Account details changed,reason of a rejection or status; reason of a return,The account details have changed: ask the beneficiary for the new ones,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac13-ac14-ac16-account-type/
+AC16,Account in sequestration [reason of a return] / Card number invalid [reason of a rejection or status],reason of a rejection or status; reason of a return,"Two meanings: as a rejection, the card number is invalid; as a return, the account is under a court's control","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac13-ac14-ac16-account-type/
+AC17,Account in liquidation,reason of a return,The account belongs to a company in liquidation,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac13-ac14-ac16-account-type/
+ACCC,Accepted settlement completed creditor account,status of a payment; status of a file or batch,The money is on the beneficiary's account,Nobody. This is information,https://elikalinn.com/transfer-codes/acsc-accc-settlement-completed/
+ACCP,Accepted customer profile,status of a payment; status of a file or batch,The bank checked the format and the customer; nothing is paid yet,Nobody. This is information,https://elikalinn.com/transfer-codes/actc-accp-accepted-by-the-bank/
+ACCR,Accepted cancellation request,answer to an enquiry or recall,The cancellation of this payment was accepted,Nobody. This is information,
+ACDA,Accepted debit authorisation,answer to an enquiry or recall,,,
+ACFC,Accepted funds checked,status of a payment,The bank also checked the funds; nothing is paid yet,Nobody. This is information,https://elikalinn.com/transfer-codes/actc-accp-accepted-by-the-bank/
+ACFW,Accepted funds checked waiting confirmation,status of a payment,"Funds are there, but the payer still has to confirm","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/pdng-pending/
+ACIS,Acceptedand cheque issued,status of a payment,,,
+ACLR,Already cancelled RTP,refusal of a recall,,,
+ACNR,Accepted claim non receipt,answer to an enquiry or recall,,,
+ACPD,Accepted clearing processed,status of a payment,The payment left the payer's bank and the clearing system took it,Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+ACSC,Accepted settlement completed debitor account,status of a payment; status of a file or batch,The paying side is settled; this does not prove that the beneficiary has the money,Nobody. This is information,https://elikalinn.com/transfer-codes/acsc-accc-settlement-completed/
+ACSP,Accepted settlement in process,status of a payment; status of a file or batch,Accepted and on its way,Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+ACTC,Accepted technical validation,status of a payment; status of a file or batch,The bank could read the instruction; nothing is paid yet,Nobody. This is information,https://elikalinn.com/transfer-codes/actc-accp-accepted-by-the-bank/
+ACVA,Accepted value date adjustment,answer to an enquiry or recall,,,
+ACWC,Accepted with change,status of a payment; status of a file or batch,"Accepted with a change, usually another date","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/actc-accp-accepted-by-the-bank/
+ACWP,Accepted without posting,status of a payment,The beneficiary's bank accepted the payment and has not posted it yet,Nobody. This is information,https://elikalinn.com/transfer-codes/acsc-accc-settlement-completed/
+ADAC,Awaiting debit authority from customer,refusal of a recall,The beneficiary has not yet agreed that the money may be taken back,The beneficiary,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+AEML,Amount exceeds max limit,reason of a rejection or status,,,
+AEXR,Already expired RTP,reason of a rejection or status; refusal of a recall,,,
+AG01,Transaction forbidden,reason of a rejection or status; reason of a return,This kind of transaction is not allowed on the account,The payer's bank,https://elikalinn.com/transfer-codes/ag01-ag03-transaction-forbidden/
+AG02,Invalid bank operation code,reason of a rejection or status; reason of a return,The code for the type of transaction is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ag02-invalid-bank-operation-code/
+AG03,Transaction not supported,reason of a rejection or status,The bank does not support this type of transaction,The payer's bank,https://elikalinn.com/transfer-codes/ag01-ag03-transaction-forbidden/
+AG04,Invalid agent country,reason of a rejection or status,The country of a bank in the message is wrong or missing,Whoever built the message or the file,
+AG05,Invalid debtor agent country,reason of a rejection or status,The country of the payer's bank is wrong or missing,Whoever built the message or the file,
+AG06,Invalid creditor agent country,reason of a rejection or status,The country of the beneficiary's bank is wrong or missing,Whoever built the message or the file,
+AG07,Unsuccessful direct debit,reason of a rejection or status; reason of a return,A direct debit could not be collected,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am04-ag07-insufficient-funds/
+AG08,Invalid access rights,reason of a rejection or status,The user has no right to do this,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac02-ac05-problem-with-the-paying-account/
+AG09,Payment not received,reason of a rejection or status,The original payment was never received,Your bank: ask it what happened,
+AG10,Agent suspended,reason of a rejection or status,A bank in the chain is suspended from the instant payment system,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cnor-dnor-bank-not-registered/
+AG11,Creditor agent suspended,reason of a rejection or status,The beneficiary's bank is suspended from the instant payment system,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cnor-dnor-bank-not-registered/
+AG12,Not allowed book transfer,reason of a rejection or status,A transfer between two accounts at the same bank must not go this way,The payer's bank,
+AG13,Forbidden return payment,reason of a rejection or status,A returned payment cannot be returned once more,The beneficiary's bank,
+AGNT,Incorrect agent [reason of a rejection or status; reason of a return; reason of a recall] / Agent decision [refusal of a recall],reason of a rejection or status; reason of a return; reason of a recall; refusal of a recall,A bank in the chain is wrong. As an answer to a recall: the bank refuses to cancel,The payer's bank,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+ALAC,Already accepted RTP,reason of a rejection or status,,,
+AM01,Zero amount,reason of a rejection or status; reason of a return,The amount is zero,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am01-am12-zero-or-invalid-amount/
+AM02,Not allowed amount,reason of a rejection or status; reason of a return,The amount is higher than allowed,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am02-am14-am21-amount-over-limit/
+AM03,Not allowed currency,reason of a rejection or status; reason of a return,The currency is not allowed for this payment,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am03-am11-ac09-currency-not-accepted/
+AM04,Insufficient funds,reason of a rejection or status; reason of a return; refusal of a recall,There is not enough money on the account,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am04-ag07-insufficient-funds/
+AM05,Duplication,reason of a rejection or status; reason of a return,The payment looks like a duplicate,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am05-duplicate-transfer/
+AM06,Too low amount,reason of a rejection or status; reason of a return,The amount is lower than the agreed minimum,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am01-am12-zero-or-invalid-amount/
+AM07,Blocked amount,reason of a rejection or status; reason of a return,The amount is blocked by an authority or by the bank,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ac06-am07-blocked-account/
+AM09,Wrong amount,reason of a rejection or status; reason of a return; reason of a recall,The amount received is not the amount that was agreed or expected,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/am09-wrong-amount/
+AM10,Invalid control sum,reason of a rejection or status; reason of a return,The control sum does not match the payments in the file,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am10-control-sum/
+AM11,Invalid transaction currency,reason of a rejection or status,The currency of the transaction is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am03-am11-ac09-currency-not-accepted/
+AM12,Invalid amount,reason of a rejection or status,The amount is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am01-am12-zero-or-invalid-amount/
+AM13,Amount exceeds clearing system limit,reason of a rejection or status,The amount is above the limit of the clearing system,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am02-am14-am21-amount-over-limit/
+AM14,Amount exceeds agreed limit,reason of a rejection or status,The amount is above the limit agreed between bank and customer,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am02-am14-am21-amount-over-limit/
+AM15,Amount below clearing system minimum,reason of a rejection or status,The amount is below the minimum of the clearing system,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am01-am12-zero-or-invalid-amount/
+AM16,Invalid group control sum,reason of a rejection or status,The control sum of the whole file is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am10-control-sum/
+AM17,Invalid payment info control sum,reason of a rejection or status,The control sum of one batch is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am10-control-sum/
+AM18,Invalid number of transactions,reason of a rejection or status,The number of payments is wrong or missing,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am10-control-sum/
+AM19,Invalid group number of transactions,reason of a rejection or status,The number of payments in the whole file is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am10-control-sum/
+AM20,Invalid payment info number of transactions,reason of a rejection or status,The number of payments in one batch is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am10-control-sum/
+AM21,Limit exceeded,reason of a rejection or status,The transaction amount is above the limits agreed between bank and customer,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am02-am14-am21-amount-over-limit/
+AM22,Zero amount not applied,reason of a rejection or status,A zero amount could not be applied to the account,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/am01-am12-zero-or-invalid-amount/
+AM23,Amount exceeds settlement limit,reason of a rejection or status,The amount is above the settlement limit,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/am02-am14-am21-amount-over-limit/
+AMSE,Attachment maximum size,reason of a rejection or status,,,
+APAR,Already paid RTP,reason of a rejection or status,,,
+ARDT,Already returned [refusal of a recall] / Already returned transaction [reason of a return],reason of a return; refusal of a recall,"The payment has already been returned, so it cannot be cancelled",The beneficiary's bank,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+ARFR,Already refused RTP,reason of a rejection or status; refusal of a recall,,,
+ARJR,Already rejected RTP,reason of a rejection or status; refusal of a recall,,,
+ARJT,Already rejected transaction,refusal of a recall,"The payment was already rejected, so there is nothing to cancel",Nobody. This is information,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+ARPL,Awaiting reply,refusal of a recall,No answer to the recall yet from the bank that was asked,Nobody. This is information,
+ATNS,Attachments not supported,reason of a rejection or status,,,
+BDAY,Not business day,reason of a rejection or status,,,
+BE01,Inconsistent with end customer,reason of a rejection or status; reason of a return,The name does not match the holder of the account,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be01-be06-name-does-not-match/
+BE04,Missing creditor address,reason of a rejection or status; reason of a return,The beneficiary's address is missing or wrong,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BE05,Unrecognised initiating party,reason of a rejection or status; reason of a return,The beneficiary does not know the party that sent the message,The beneficiary,https://elikalinn.com/transfer-codes/be01-be06-name-does-not-match/
+BE06,Unknown end customer,reason of a rejection or status; reason of a return,The beneficiary is not known at this bank or under this number,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be01-be06-name-does-not-match/
+BE07,Missing debtor address,reason of a rejection or status; reason of a return,The payer's address is missing or wrong,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BE08,Bank error [reason of a return] / Missing debtor name [reason of a rejection or status],reason of a rejection or status; reason of a return,The payer's name is missing. As a return reason: an error of a bank,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr01-rr02-rr03-be08-details-missing/
+BE09,Invalid country,reason of a rejection or status,A country code is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BE10,Invalid debtor country,reason of a rejection or status; reason of a return,The country of the payer is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BE11,Invalid creditor country,reason of a rejection or status; reason of a return,The country of the beneficiary is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BE12,Invalid country of residence,reason of a rejection or status,A country of residence is wrong or missing,"The payer, who corrects the instruction or decides",
+BE13,Invalid debtor country of residence,reason of a rejection or status,The payer's country of residence is wrong or missing,"The payer, who corrects the instruction or decides",
+BE14,Invalid creditor country of residence,reason of a rejection or status,The beneficiary's country of residence is wrong or missing,"The payer, who corrects the instruction or decides",
+BE15,Invalid identification code,reason of a rejection or status,An identification code of a party is wrong or missing,"The payer, who corrects the instruction or decides",
+BE16,Invalid debtor identification code,reason of a rejection or status; reason of a return; reason of a recall,"The identification code of the payer, or of the party behind the payer, is wrong or missing","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ultimate-debtor-ultimate-creditor/
+BE17,Invalid creditor identification code,reason of a rejection or status; reason of a return,"The identification code of the beneficiary, or of the party behind the beneficiary, is wrong or missing","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ultimate-debtor-ultimate-creditor/
+BE18,Invalid contact details,reason of a rejection or status,Contact details are wrong or missing,"The payer, who corrects the instruction or decides",
+BE19,Invalid charge bearer code,reason of a rejection or status,The choice of who pays the charges is not allowed for this type of payment,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/our-sha-ben-charges/
+BE20,Invalid name length,reason of a rejection or status,A name is longer than allowed,"The payer, who corrects the instruction or decides",
+BE21,Missing name,reason of a rejection or status,A name is missing or wrong,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr01-rr02-rr03-be08-details-missing/
+BE22,Missing creditor name,reason of a rejection or status,The beneficiary's name is missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr01-rr02-rr03-be08-details-missing/
+BE23,Account proxy invalid,reason of a rejection or status,"The mobile number, e-mail address or other alias is not registered","The payer, who corrects the instruction or decides",
+BE24,Invalid town name,reason of a rejection or status,The town is missing or wrong in an address,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BE25,Invalid address data,reason of a rejection or status,Parts of a postal address are missing or do not fit together,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/be04-be07-address-missing/
+BIAS,Batch instruction already settled,reason of a recall; answer to an enquiry or recall,,,
+BLCK,Blocked,status of a payment,The money was accepted and is now blocked: neither posted nor returned,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/acsc-accc-settlement-completed/
+CANC,Cancelled,status of a payment,The payment was withdrawn at the payer's request,Nobody. This is information,
+CERI,Check ERI,reason of a rejection or status,,,
+CH03,Requested execution date or requested collection date too far in future,reason of a rejection or status,The date is too far in the future,"The payer, who corrects the instruction or decides",
+CH04,Requested execution date or requested collection date too far in past,reason of a rejection or status,The date is too far in the past,"The payer, who corrects the instruction or decides",
+CH07,Element is not to be used at b and c level,reason of a rejection or status,An element stands on two levels of the file where only one is allowed,Whoever built the message or the file,
+CH09,Mandate changes not allowed,reason of a rejection or status,,,
+CH10,Information on mandate changes missing,reason of a rejection or status,,,
+CH11,Creditor identifier incorrect,reason of a rejection or status,,,
+CH12,Creditor identifier not unambiguously at transaction level,reason of a rejection or status,,,
+CH13,Original debtor account is not to be used,reason of a rejection or status,The element for the original paying account must not be used here,Whoever built the message or the file,
+CH14,Original debtor agent is not to be used,reason of a rejection or status,The element for the original paying bank must not be used here,Whoever built the message or the file,
+CH15,Element content includes more than 140 characters,reason of a rejection or status,The payment message is longer than 140 characters,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/remittance-information/
+CH16,Element content formally incorrect,reason of a rejection or status,The content of an element has the wrong form,Whoever built the message or the file,
+CH17,Element not admitted,reason of a rejection or status,An element is not allowed for this payment,Whoever built the message or the file,
+CH19,Values will be set to next TARGE tday,reason of a rejection or status,The date will be moved to the next settlement day,Nobody. This is information,
+CH20,Decimal points not compatible with currency,reason of a rejection or status,The amount has more decimal places than the currency allows,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am01-am12-zero-or-invalid-amount/
+CH21,Required compulsory element missing,reason of a rejection or status,A mandatory element is missing,Whoever built the message or the file,
+CH22,COR eand b 2 bwithin onemessage,reason of a rejection or status,,,
+CHCO,Unaccepted charge code type,reason of a rejection or status,,,
+CHQC,Cheque settled on creditor account,reason of a rejection or status,,,
+CHRG,Charges details provided [answer to an enquiry or recall] / Underlying charge bearer was not debt [reason of a rejection or status],reason of a rejection or status; answer to an enquiry or recall,,,
+CN01,Authorisation cancelled,reason of a rejection or status; reason of a return,,,
+CNCL,Cancelled as per request,answer to an enquiry or recall,"The recall was successful, the payment is cancelled",Nobody. This is information,
+CNNS,Credit notes not supported,reason of a rejection or status,,,
+CNOR,Creditor bank is not registered,reason of a rejection or status; reason of a return,The beneficiary's bank is not registered in this payment system,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cnor-dnor-bank-not-registered/
+CNPC,Cash not picked up,reason of a return,The cash was not picked up,The beneficiary,
+CONF,Confirmation of payment,answer to an enquiry or recall,The payment was checked and was carried out correctly,Nobody. This is information,
+COVR,Cover cancelled or returned,reason of a recall,The covering payment between the banks was cancelled or returned,The payer's bank,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+CPUC,Cash picked up by creditor,status of a payment,,,https://elikalinn.com/transfer-codes/acsc-accc-settlement-completed/
+CURR,Incorrect currency,reason of a rejection or status; reason of a return; reason of a recall,The currency of the payment is wrong,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am03-am11-ac09-currency-not-accepted/
+CUST,Requested by customer [reason of a rejection or status; reason of a return; reason of a recall] / Customer decision [refusal of a recall],reason of a rejection or status; reason of a return; reason of a recall; refusal of a recall,"A customer decided it: a recall asked for by the payer, or refused by the beneficiary",The beneficiary,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+CUTA,Cancel upon unable to apply,reason of a recall,The payer's bank asks for the money back because an enquiry could not be solved,The payer's bank,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+CVAA,Correct value date already applied,answer to an enquiry or recall,,,
+CWFW,Cancellation will follow,answer to an enquiry or recall,The payment will be cancelled to solve the enquiry,Nobody. This is information,
+DC02,Settlement not received,reason of a rejection or status,The bank received the instruction but not the money that covers it,The payer's bank,
+DC04,No customer credit transfer received,reason of a return,The covering money arrived without the payment it belongs to,The payer's bank,
+DNOR,Debtor bank is not registered,reason of a rejection or status; reason of a return,The payer's bank is not registered in this payment system,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cnor-dnor-bank-not-registered/
+DRTP,Duplication request to pay,reason of a recall,,,
+DS01,Electronic signatures correct,reason of a rejection or status,,,
+DS02,Order cancelled,reason of a rejection or status,The order was cancelled by a user,"The payer, who corrects the instruction or decides",
+DS03,Order not cancelled,reason of a rejection or status,,,
+DS04,Order rejected,reason of a rejection or status,,,
+DS05,Order forwarded for postprocessing,reason of a rejection or status,,,
+DS06,Transfer order,reason of a rejection or status,,,
+DS07,Processing OK,reason of a rejection or status,,,
+DS08,Decompression error,reason of a rejection or status,,,
+DS09,Decryption error,reason of a rejection or status,,,
+DS0A,Data sign requested,reason of a rejection or status,A signature is still missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/pdng-pending/
+DS0B,Unknown data sign format,reason of a rejection or status,,,
+DS0C,Signer certificate revoked,reason of a rejection or status,,,
+DS0D,Signer certificate not valid,reason of a rejection or status,,,
+DS0E,Incorrect signer certificate,reason of a rejection or status,,,
+DS0F,Signer certification authority signer not valid,reason of a rejection or status,,,
+DS0G,Not allowed payment,reason of a rejection or status,The signer may not sign this payment,"The payer, who corrects the instruction or decides",
+DS0H,Not allowed account,reason of a rejection or status,The signer may not sign for this account,"The payer, who corrects the instruction or decides",
+DS0K,Not allowed number of transaction,reason of a rejection or status,,,
+DS10,Signer 1 certificate revoked,reason of a rejection or status,,,
+DS11,Signer 1 certificate not valid,reason of a rejection or status,,,
+DS12,Incorrect signer 1 certificate,reason of a rejection or status,,,
+DS13,Signer certification authority signer 1 not valid,reason of a rejection or status,,,
+DS14,User does not exist,reason of a rejection or status,,,
+DS15,Identical signature found,reason of a rejection or status,,,
+DS16,Public key version incorrect,reason of a rejection or status,,,
+DS17,Different order data in signatures,reason of a rejection or status,,,
+DS18,Repeat order,reason of a rejection or status,,,
+DS19,Electronic signature rights insufficient,reason of a rejection or status,,,
+DS20,Signer 2 certificate revoked,reason of a rejection or status,,,
+DS21,Signer 2 certificate not valid,reason of a rejection or status,,,
+DS22,Incorrect signer 2 certificate,reason of a rejection or status,,,
+DS23,Signer certification authority signer 2 not valid,reason of a rejection or status,,,
+DS24,Time out [reason of a recall] / Waiting time expired [reason of a rejection or status],reason of a rejection or status; reason of a recall,The waiting time ended before all signatures were there,"The payer, who corrects the instruction or decides",
+DS25,Order file deleted,reason of a rejection or status,,,
+DS26,User signed multiple times,reason of a rejection or status,,,
+DS27,User not yet activated,reason of a rejection or status,,,
+DS28,Return for technical reason,reason of a rejection or status; reason of a return,,,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+DT01,Invalid date,reason of a rejection or status; reason of a return; reason of a recall,A date is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/dt01-invalid-date/
+DT02,Cheque expired [reason of a return] / Invalid creation date [reason of a rejection or status],reason of a rejection or status; reason of a return,The creation date of the file is wrong. As a return reason: a cheque has expired,Whoever built the message or the file,https://elikalinn.com/transfer-codes/dt01-invalid-date/
+DT03,Invalid non processing date,reason of a rejection or status,The date is not a banking day,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/dt01-invalid-date/
+DT04,Future date not supported,reason of a rejection or status; reason of a return,A date in the future is not supported,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/dt01-invalid-date/
+DT05,Invalid cut off date,reason of a rejection or status,"The payment arrived after the cut-off, so its date lies in the past","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/dt01-invalid-date/
+DT06,Execution date changed,reason of a rejection or status,The bank moved the date to a later day and will pay then,Nobody. This is information,https://elikalinn.com/transfer-codes/dt01-invalid-date/
+DU01,Duplicate message ID,reason of a rejection or status,The message ID was already used,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am05-duplicate-transfer/
+DU02,Duplicate payment information ID,reason of a rejection or status,The batch ID was already used,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am05-duplicate-transfer/
+DU03,Duplicate transaction,reason of a rejection or status,The transaction is a duplicate,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/am05-duplicate-transfer/
+DU04,Duplicate end to end ID,reason of a rejection or status,The end-to-end ID was already used,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am05-duplicate-transfer/
+DU05,Duplicate instruction ID,reason of a rejection or status,The instruction ID was already used,Whoever built the message or the file,https://elikalinn.com/transfer-codes/am05-duplicate-transfer/
+DUPL,Duplicate payment [reason of a return; reason of a recall] / Duplicate payment or charge [reason of a rejection or status],reason of a rejection or status; reason of a return; reason of a recall,The payment is a duplicate of another one,The payer's bank,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+ECAG,Error creditor agent,reason of a recall,,,
+ED01,Correspondent bank not possible,reason of a rejection or status; reason of a return,The payment cannot go through this correspondent bank,The payer's bank,https://elikalinn.com/transfer-codes/ed05-settlement-failed/
+ED03,Balance info request,reason of a rejection or status; reason of a return,More information is requested for the statistics on foreign payments,"The payer, who corrects the instruction or decides",
+ED05,Settlement failed,reason of a rejection or status; reason of a return,The settlement between the banks failed,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/ed05-settlement-failed/
+ED06,Settlement system not available,reason of a rejection or status,The settlement system is not available,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/ed05-settlement-failed/
+EDNA,Execution date not accepted,reason of a rejection or status,The date for the payment is not accepted,"The payer, who corrects the instruction or decides",
+EDTL,Expiry date too long,reason of a rejection or status,,,
+EDTR,Expiry date time reached,reason of a rejection or status,,,
+EMVL,EMV liability shift,reason of a return,,,
+ENUE,End user error,reason of a recall,The payer made a mistake and asks for the money back,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+EOL1,End of life,reason of a rejection or status,,,
+ERIN,ERI option not supported,reason of a rejection or status; reason of a return,The bank does not support the longer payment message,The payer's bank,
+FF01,Invalid file format,reason of a rejection or status,The file format is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ff01-file-rejected/
+FF02,Syntax error,reason of a rejection or status,The file has a syntax error; the detail stands in the text,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ff01-file-rejected/
+FF03,Invalid payment type information,reason of a rejection or status; reason of a return,The type of payment is wrong or missing,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ag02-invalid-bank-operation-code/
+FF04,Invalid service level code,reason of a rejection or status; reason of a return,The service level is wrong or missing,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ag02-invalid-bank-operation-code/
+FF05,Invalid local instrument code,reason of a rejection or status; reason of a return,The local payment type is wrong or missing,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ag02-invalid-bank-operation-code/
+FF06,Invalid category purpose code,reason of a rejection or status; reason of a return,The category purpose is wrong or missing,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ag02-invalid-bank-operation-code/
+FF07,Invalid purpose,reason of a rejection or status; reason of a return,The purpose code is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr05-ff07-purpose-code-missing/
+FF08,Invalid end to end id,reason of a rejection or status,The end-to-end ID is wrong or missing,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ff01-file-rejected/
+FF09,Invalid cheque number,reason of a rejection or status,,,
+FF10,Bank system processing error,reason of a rejection or status,The bank cannot process the file because of a technical fault on its side,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/ed05-settlement-failed/
+FF11,Clearing request aborted,reason of a rejection or status,The clearing request was aborted,Your bank: ask it what happened,
+FF12,Original transaction not eligible for requested return,reason of a rejection or status,The original payment cannot be returned in its present state,The beneficiary's bank,
+FF13,Request for cancellation not found,reason of a rejection or status,No cancellation request was found,The payer's bank,
+FOCR,Following cancellation request,reason of a rejection or status; reason of a return,The money comes back because a recall was accepted,Nobody. This is information,https://elikalinn.com/transfer-codes/focr-returned-after-recall/
+FR01,Fraud,reason of a rejection or status; reason of a return,Returned in connection with fraud. Talk to your bank,Your bank: ask it what happened,
+FRAD,Fraudulent origin,reason of a rejection or status; reason of a recall,A recall in connection with fraud. Talk to your bank,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+FRNA,Forward to next agent,reason of a recall,The recall should be sent on to the next bank in the chain,The payer's bank,
+FRTR,Final response [reason of a recall] / Final response mandate cancelled [reason of a return],reason of a return; reason of a recall,,,
+FTNA,Cancellation request forwarded to the next agent,answer to an enquiry or recall,The recall was sent on to the next bank,Nobody. This is information,
+G000,Payment transferred and tracked,reason of a rejection or status,Passed on to the next bank or system; the payment is tracked,Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G001,Payment transferred and not tracked,reason of a rejection or status,"Passed on, but the next part of the way is not tracked",The beneficiary,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G002,Credit debit not confirmed,reason of a rejection or status,The credit may not be confirmed the same day; another message will follow,Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G003,Credit pending documents,reason of a rejection or status,The credit waits for documents requested from the beneficiary,The beneficiary,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G004,Credit pending funds,reason of a rejection or status; reason of a return,The credit waits for the covering money between the banks,The payer's bank,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G005,Delivered with service level,reason of a rejection or status,"Delivered to the beneficiary's bank, with a service level",Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G006,Delivered without service level,reason of a rejection or status,"Delivered to the beneficiary's bank, without a service level",Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G007,Payment passed by payment market infrastructure,reason of a rejection or status,Passed on by a payment system; receipt by the next bank is not confirmed yet,Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+G008,Payment received by next agent via payment market infrastructure,reason of a rejection or status,Received by the next bank through a payment system,Nobody. This is information,https://elikalinn.com/transfer-codes/acsp-settlement-in-process/
+GUAG,Guaranteed agreement breached,reason of a rejection or status,,,
+ICOV,Cover initiated,answer to an enquiry or recall,,,
+ID01,Corresponding original file still not sent,reason of a rejection or status,,,
+IDNE,Instruction does not exist,answer to an enquiry or recall,,,
+IDUP,Instruction is duplicate,answer to an enquiry or recall,The bank confirms that the payment is a duplicate,The payer's bank,
+IEDT,Incorrect expiry date time,reason of a rejection or status,,,
+IMCC,Invalid merchant category code,reason of a rejection or status,,,
+INAR,Invalid activation reference,reason of a rejection or status,,,
+INCR,Invalid cancellation request,reason of a recall,,,
+INCT,Invalid channel type,reason of a rejection or status,,,
+INDM,Indemnity required [reason of a recall] / Cancellation indemnity required [refusal of a recall],reason of a recall; refusal of a recall,An indemnity agreement between the banks is needed before the money can come back,The payer's bank,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+INDT,Invalid details,reason of a rejection or status,The content is not valid for this field,Whoever built the message or the file,
+INFO,Additional information sent,answer to an enquiry or recall,,,
+IPAY,Payment initiated,answer to an enquiry or recall,,,
+IPNS,Instalment payments not supported,reason of a rejection or status,,,
+IPYI,Payment instruction initiated,answer to an enquiry or recall,,,
+IRNR,Initial RTP never received,reason of a rejection or status,,,
+ISWS,Invalid settlement window,reason of a rejection or status,,,
+IUCT,Invalid use case type,reason of a rejection or status,,,
+IVCR,Invalid cancellation request,answer to an enquiry or recall,,,
+LEGL,Legal decision,refusal of a recall,A legal reason: the bank may not or will not do it,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+MCOV,Cover modified,answer to an enquiry or recall,,,
+MD01,No mandate,reason of a rejection or status; reason of a return,There is no valid mandate for the direct debit,The beneficiary,
+MD02,Missing mandatory information in mandate,reason of a rejection or status; reason of a return,Data of the direct debit mandate is missing,The beneficiary,
+MD05,Collection not due,reason of a rejection or status; reason of a return,,,
+MD06,Refund request by end customer,reason of a rejection or status; reason of a return; reason of a recall,A customer asked for a refund of a direct debit,Nobody. This is information,https://elikalinn.com/transfer-codes/focr-returned-after-recall/
+MD07,End customer deceased,reason of a rejection or status; reason of a return,The account holder has died,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/md07-account-holder-deceased/
+MICT,Multiple identical charge types,reason of a rejection or status,,,
+MINF,Missing information,reason of a rejection or status,Information is missing in a field,Whoever built the message or the file,
+MODI,Modified as per request,answer to an enquiry or recall,,,
+MODT,Modified transaction,reason of a recall,,,
+MS02,Not specified reason customer generated,reason of a rejection or status; reason of a return,The customer refused and gave no reason,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/ms02-ms03-narr-no-reason-given/
+MS03,Not specified reason agent generated,reason of a rejection or status; reason of a return,The bank gives no reason,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/ms02-ms03-narr-no-reason-given/
+MWFW,Modification will follow,answer to an enquiry or recall,,,
+NARR,Narrative,reason of a rejection or status; reason of a return; reason of a recall; refusal of a recall,The reason stands in free text beside the code,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/ms02-ms03-narr-no-reason-given/
+NERI,No ERI,reason of a rejection or status,"The payment is marked as having a long message, but there is none",Whoever built the message or the file,
+NFNA,Never forward to next agent,reason of a recall,,,
+NINF,No information available,answer to an enquiry or recall,,,
+NOAR,Non agreed RTP,reason of a rejection or status,,,
+NOAS,No answer from customer,reason of a rejection or status; reason of a return; refusal of a recall,The beneficiary did not answer the recall,The beneficiary,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+NOCM,Not compliant [reason of a return] / Not compliant generic [reason of a rejection or status],reason of a rejection or status; reason of a return,The account does not meet a regulatory requirement,The beneficiary,
+NOFR,Outstanding funding for settlement,reason of a rejection or status,,,
+NOOR,No original transaction received,reason of a return; refusal of a recall,The bank never received the original payment,The payer's bank,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+NOPG,No payment guarantee,reason of a rejection or status,,,
+NRCH,Payer or payer RTPSP not reachable,reason of a rejection or status,,,
+OBO1,Settlement completed reported on behalf of creditor agent with amount,reason of a rejection or status,,,
+OBO2,Settlement completed reported on behalf of creditor agent without amount,reason of a rejection or status,,,
+OSNS,Optional service not supported,reason of a rejection or status,,,
+PAID,Transaction already paid,reason of a recall,,,
+PART,Partially accepted,status of a file or batch,"Some payments of the file were accepted, others not","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/part-partially-accepted/
+PATC,Partially accepted technical correct,status of a payment,"Some of the required signatures are there, not all","The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/actc-accp-accepted-by-the-bank/
+PATE,Payment already transmitted execution,refusal of a recall,,,
+PDCR,Pending cancellation request,answer to an enquiry or recall,The recall is still open,Nobody. This is information,
+PDNG,Pending,status of a payment; status of a file or batch; answer to an enquiry or recall,No decision yet; another status will follow,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/pdng-pending/
+PECR,Partially executed cancellation request,answer to an enquiry or recall,The recall was partly successful,Your bank: ask it what happened,
+PINL,PIN liability shift,reason of a return,,,
+PINS,Type of payment instrument not supported,reason of a rejection or status,,,
+PNRT,Payment not aligned with RTP request,reason of a rejection or status,,,
+PPRC,Payee participant RTP cancellation,reason of a recall,,,
+PRES,Presented,status of a payment,,,
+PTNA,Passed to the next agent,refusal of a recall,"The payment has already gone on to the next bank, so this one cannot cancel it",The payer's bank,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+PURP,Purpose details provided,answer to an enquiry or recall,,,
+RC01,Bank identifier incorrect,reason of a rejection or status; reason of a return,The bank identifier (BIC or bank code) is wrong,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC02,Invalid bank identifier,reason of a rejection or status,A bank identifier is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC03,Invalid debtor bank identifier,reason of a rejection or status; reason of a return,The identifier of the payer's bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC04,Invalid creditor bank identifier,reason of a rejection or status; reason of a return,The identifier of the beneficiary's bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC05,Invalid BIC identifier,reason of a rejection or status,A BIC is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC06,Invalid debtor BIC identifier,reason of a rejection or status,The BIC of the payer's bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC07,Invalid creditor BIC identifier,reason of a rejection or status; reason of a return,The BIC of the beneficiary's bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC08,Invalid clearing system member identifier,reason of a rejection or status; reason of a return,A clearing code of a bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC09,Invalid debtor clearing system member identifier,reason of a rejection or status,The clearing code of the payer's bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC10,Invalid creditor clearing system member identifier,reason of a rejection or status,The clearing code of the beneficiary's bank is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC11,Invalid intermediary agent,reason of a rejection or status; reason of a return,The bank in the middle is wrong or missing,The payer's bank,https://elikalinn.com/transfer-codes/rc01-rc04-rc07-wrong-bank-identifier/
+RC12,Missing creditor scheme id,reason of a rejection or status,,,
+RC13,Participant not an active memberof RTGS,reason of a rejection or status,,,
+RC15,Participant not active member settlement type,reason of a rejection or status,,,
+RC16,Participant not active memberof SADCRTGS,reason of a rejection or status,,,
+RCAR,Rf c already rejected,refusal of a recall,,,
+RCNR,Rf c never received,refusal of a recall,,,
+RCON,R message conflict,reason of a rejection or status,,,
+RCPR,Rf c received and processed,refusal of a recall,,,
+RCVC,Received verification completed,status of a payment; status of a file or batch,,,
+RCVD,Received,status of a payment; status of a file or batch,The bank received the instruction,Nobody. This is information,https://elikalinn.com/transfer-codes/actc-accp-accepted-by-the-bank/
+RECI,Receiver customer information,reason of a rejection or status,,,
+REPR,RTP received can be processed,reason of a rejection or status,,,
+RF01,Not unique transaction reference,reason of a rejection or status; reason of a return,A transaction reference occurs twice in the message,Whoever built the message or the file,
+RJCR,Rejected cancellation request,answer to an enquiry or recall,The recall was refused; the reason stands beside it,"The payer, who corrects the instruction or decides",
+RJCT,Rejected,status of a payment; status of a file or batch,Refused before settlement; look at the reason code beside it,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rjct-rejected-or-returned/
+RJNR,Rejected claim non receipt,answer to an enquiry or recall,,,
+RJVA,Rejected value date adjustment,answer to an enquiry or recall,,,
+RQDA,Requesting debit authority,refusal of a recall,The beneficiary has to allow the bank to return the money,The beneficiary,https://elikalinn.com/transfer-codes/cust-legl-noas-recall-refused/
+RQNR,Request not recognized,reason of a rejection or status,,,
+RR01,Missing debtor account or identification,reason of a rejection or status; reason of a return,The payer's account or identification is missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr01-rr02-rr03-be08-details-missing/
+RR02,Missing debtor name or address,reason of a rejection or status; reason of a return,The payer's name or address is missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr01-rr02-rr03-be08-details-missing/
+RR03,Missing creditor name or address,reason of a rejection or status; reason of a return,The beneficiary's name or address is missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr01-rr02-rr03-be08-details-missing/
+RR04,Regulatory reason,reason of a rejection or status; reason of a return; refusal of a recall,A regulatory reason,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/rr04-regulatory-reason/
+RR05,Regulatory information invalid,reason of a rejection or status; reason of a return,Information for the regulator or central bank is missing or wrong. In the UAE often the purpose code,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr05-ff07-purpose-code-missing/
+RR06,Tax information invalid,reason of a rejection or status; reason of a return,Tax information is missing or wrong,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/rr04-regulatory-reason/
+RR07,Remittance information invalid,reason of a rejection or status; reason of a return,The payment message does not follow the rules for this type of payment,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/remittance-information/
+RR08,Remittance information truncated,reason of a rejection or status; reason of a return,The payment message was cut to the permitted length,Nobody. This is information,https://elikalinn.com/transfer-codes/remittance-information/
+RR09,Invalid structured creditor reference,reason of a rejection or status; reason of a return,The structured invoice reference is wrong or missing,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/remittance-information/
+RR10,Invalid character set,reason of a rejection or status,The text has characters that are not allowed,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/ff01-file-rejected/
+RR11,Invalid debtor agent service identification [reason of a return] / Invalid debtor agent service ID [reason of a rejection or status],reason of a rejection or status; reason of a return,The identification of a bank service is wrong or missing,The payer's bank,
+RR12,Invalid party identification [reason of a return] / Invalid party ID [reason of a rejection or status],reason of a rejection or status; reason of a return,An identification required in this country is wrong or missing,"The payer, who corrects the instruction or decides",
+RTNS,RTP not supported for debtor,reason of a rejection or status,,,
+RUTA,Return upon unable to apply,reason of a rejection or status; reason of a return,Returned after an enquiry that found no other solution,The payer's bank,https://elikalinn.com/transfer-codes/focr-returned-after-recall/
+RVCM,Received verification completed with mismatches,status of a payment; status of a file or batch,,,
+RVMC,Received verification completed match closely,status of a payment,,,
+RVNA,Received verification completed not applicable,status of a payment,,,
+RVNC,Received verification not completed,status of a payment; status of a file or batch,,,
+RVNM,Received verification completed no match,status of a payment,,,
+S000,Valid request for cancellation acknowledged,reason of a rejection or status,The recall was received and checked,Nobody. This is information,
+S001,UETR flagged for cancellation,reason of a rejection or status,The payment with this UETR is marked for a recall,Nobody. This is information,
+S002,Network stop of UETR,reason of a rejection or status,The payment with this UETR was stopped in the network,Nobody. This is information,
+S003,Request for cancellation forwarded,reason of a rejection or status,The recall was sent on to the bank that has the payment,Nobody. This is information,
+S004,Request for cancellation delivery acknowledgement,reason of a rejection or status,The recall was delivered to the bank that has the payment,Nobody. This is information,
+SBRN,Settlement batch removal notification,reason of a rejection or status,,,
+SL01,Specific service offered by debtor agent,reason of a rejection or status; reason of a return,A service of the payer's bank stopped the payment,"The payer, who corrects the instruction or decides",
+SL02,Specific service offered by creditor agent,reason of a rejection or status; reason of a return,A service of the beneficiary's bank stopped the payment,The beneficiary,
+SL03,Serviceof clearing system,reason of a rejection or status,,,
+SL11,Creditor not on whitelist of debtor,reason of a rejection or status; reason of a return,,,
+SL12,Creditor on blacklist of debtor,reason of a rejection or status; reason of a return,,,
+SL13,Maximum number of direct debit transactions exceeded,reason of a rejection or status; reason of a return,,,
+SL14,Maximum direct debit transaction amount exceeded,reason of a rejection or status; reason of a return,,,
+SL15,Maximum number of credit transactions exceeded,reason of a rejection or status,,,
+SL16,Maximum credit transactions amount exceeded,reason of a rejection or status,,,
+SL17,Debtor not on whitelist of creditor side,reason of a rejection or status,,,
+SL18,Debtor on blacklist of creditor side,reason of a rejection or status,,,
+SMTC,Statement entry correct,answer to an enquiry or recall,,,
+SMTI,Statement entry incorrect,answer to an enquiry or recall,,,
+SNRD,Service not rendered,reason of a rejection or status,,,
+SP01,Payment stopped,reason of a return,The account holder stopped the payment,"The payer, who corrects the instruction or decides",
+SP02,Previously stopped,reason of a return,The payment was stopped earlier by a stop order,"The payer, who corrects the instruction or decides",
+SPII,RTP service provider identifier incorrect,reason of a rejection or status,,,
+SVNR,Service not rendered,reason of a return; reason of a recall,,,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+SYAD,Request to settlement system administrator,reason of a recall,,,
+TA01,Transmission aborted,reason of a rejection or status,The transmission of the file broke off,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ff01-file-rejected/
+TD01,No data available,reason of a rejection or status,The file is empty,Whoever built the message or the file,
+TD02,File non readable,reason of a rejection or status,The file cannot be read,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ff01-file-rejected/
+TD03,Incorrect file structure,reason of a rejection or status,The structure of the file is wrong,Whoever built the message or the file,https://elikalinn.com/transfer-codes/ff01-file-rejected/
+TECH,Technical problem,reason of a recall,A technical problem led to a wrong payment,The payer's bank,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+TK01,Token invalid,reason of a rejection or status,,,
+TK02,Sender token not found,reason of a rejection or status,,,
+TK03,Receiver token not found,reason of a rejection or status,,,
+TK09,Token missing,reason of a rejection or status,,,
+TKCM,Token counterparty mismatch,reason of a rejection or status,,,
+TKSG,Token single use,reason of a rejection or status,,,
+TKSP,Token suspended,reason of a rejection or status,,,
+TKVE,Token value limit exceeded,reason of a rejection or status,,,
+TKXP,Token expired,reason of a rejection or status,,,
+TM01,Cut off time [reason of a return] / Invalid cut off time [reason of a rejection or status],reason of a rejection or status; reason of a return,The payment arrived after the cut-off time,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/tm01-cut-off-time/
+TRAC,Removed from tracking,reason of a return,,,
+TS01,Transmission successful,reason of a rejection or status,,,
+TS04,Transfer to sign by hand,reason of a rejection or status,,,
+UAPA,Unauthorized payment,reason of a recall,The payer says that the payment was not authorised,Your bank: ask it what happened,https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+UCRD,Unknown creditor,reason of a rejection or status,The beneficiary is not known,"The payer, who corrects the instruction or decides",
+UPAY,Undue payment,reason of a rejection or status; reason of a return; reason of a recall,The payment was not due,"The payer, who corrects the instruction or decides",https://elikalinn.com/transfer-codes/dupl-tech-upay-recall-reasons/
+URTP,Unknown RTP,refusal of a recall,,,
+UTNV,Underlying transaction not valid,reason of a rejection or status,The transaction that is referred to was not found,Whoever built the message or the file,
+UWFW,Unable to apply will follow,answer to an enquiry or recall,,,
+WGDA,Wrong debtor agent,reason of a rejection or status,,,
+WGDB,Wrong debtor,reason of a rejection or status,,,
+WNTB,Warranty breach,reason of a recall,,,
+WSEQ,Wrong sequence,refusal of a recall,,,

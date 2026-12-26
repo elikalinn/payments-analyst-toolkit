@@ -2,6 +2,11 @@
 
 Dates are the days of release. IDs of test cases, tasks and labs stay the same between versions.
 
+## 1.4.0 (2026-12-26)
+
+- New folder `reference/`: four lookup tables as CSV files. 111 merchant category codes with their interchange segment in the UAE, 415 status and reason codes of bank transfers, 117 UAE purpose of payment codes, and the card fees of 13 UAE banks.
+- New folder `exam-practice/`: 815 practice questions for the CCBA® and CBAP® exams with explanations and 9 case studies, as CSV and JSON. This folder has terms of its own: free to share with attribution, not for resale.
+
 ## 1.3.0 (2026-12-26)
 
 - New folder `requirements/`: 256 requirements for card acquiring in 16 modules, as a workbook, a CSV file and a CSV file for Jira.

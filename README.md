@@ -19,6 +19,8 @@ Everything here comes from [elikalinn.com](https://elikalinn.com/), where each f
 | [`metrics/`](metrics/) | A dictionary of payment metrics: definition, numerator, denominator, exclusions | [Payment metrics and reporting](https://elikalinn.com/guides/payments-metrics-and-reporting/) |
 | [`requirements/`](requirements/) | 256 requirements for card acquiring in 16 modules, each with its source and a way to test it | [Requirements library](https://elikalinn.com/resources/acquiring-requirements-library/) |
 | [`system-specification/`](system-specification/) | A worked system specification of an acquirer: data model, states, interfaces, API, events, decisions | [System specification example](https://elikalinn.com/resources/acquirer-system-specification/) |
+| [`reference/`](reference/) | Four lookup tables as CSV: 111 merchant category codes, 415 bank transfer codes, 117 UAE purpose of payment codes and the card fees of 13 UAE banks | [Category codes](https://elikalinn.com/resources/mcc-codes-uae/), [transfer codes](https://elikalinn.com/resources/bank-transfer-code-lookup/), [purpose codes](https://elikalinn.com/resources/uae-purpose-of-payment-codes/), [card fees](https://elikalinn.com/resources/uae-bank-card-fees-compared/) |
+| [`exam-practice/`](exam-practice/) | 815 practice questions for the CCBA® and CBAP® exams with explanations, as CSV and JSON | [Exam trainer](https://elikalinn.com/resources/cbap-ccba-exam-trainer/) |
 
 ## Ten minutes to something useful
 
@@ -31,7 +33,7 @@ Download the repository (green button **Code**, then **Download ZIP**) and unpac
 
 ## Before you rely on it
 
-- **The data is invented.** Tidewell Payments, Dunebrook Markets and every other merchant, vendor, customer and amount in the data are fictional. Card numbers are masked, or are the first digits of public test numbers.
+- **The data is invented.** Tidewell Payments, Dunebrook Markets and every other merchant, vendor, customer and amount in the data are fictional. Card numbers are masked, or are the first digits of public test numbers. The tables in `reference/` are different: they hold published codes and the published fees of real banks, with the date on which they were read.
 - **Jaywan and UAESWITCH specifications are not public.** Where a value belongs to them, the files say so. Ranges starting with 9999 are placeholders.
 - **Rules change.** Scheme and Central Bank rules are paraphrased from the editions named in each file or on its page. Read the current text before you sign anything.
 - **Not a certification script.** Schemes have their own mandatory tests.
@@ -44,14 +46,15 @@ This is independent work. It is not affiliated with or endorsed by any card sche
 |---|---|
 | Documents, diagrams, data, test cases, templates and texts | [Creative Commons Attribution 4.0 International](LICENSE) (CC BY 4.0) |
 | Code: `.py`, `.sql` and `.yml` files | [MIT](LICENSE-CODE) |
+| Practice questions and case studies in `exam-practice/` | [Terms of the book they come from](exam-practice/README.md#terms): free to read and share with attribution, not for resale |
 
-You may use, change and share the files, also in commercial work. Inside your own organisation no credit line is needed. If you publish them or a version of them, name the source, link to the licence and say what you changed:
+You may use, change and share the files under the first two licences, also in commercial work. Inside your own organisation no credit line is needed. If you publish them or a version of them, name the source, link to the licence and say what you changed:
 
 > Based on the payments analyst toolkit by Eli Kalinn, elikalinn.com, CC BY 4.0
 
 On a diagram, "Diagram: elikalinn.com" is enough. Files that say "free to use with attribution" mean the same thing. For the templates and the test case library the site says that attribution is appreciated; that wording still applies to them.
 
-The licence covers the files in this repository. It does not cover the books, articles and other pages of elikalinn.com.
+The licences cover the files in this repository. They do not cover the books, articles and other pages of elikalinn.com.
 
 ## Found a mistake?
 
