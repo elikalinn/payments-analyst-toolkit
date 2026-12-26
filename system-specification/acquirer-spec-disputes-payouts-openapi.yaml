@@ -1,0 +1,1197 @@
+# Tidewell merchant API: disputes, payouts, statements, webhooks.
+# Tidewell Payments is a fictional UAE acquirer. No real acquirer works exactly like this.
+# It continues tidewell-gateway-openapi.yaml: the same keys, errors, amounts and webhook signature.
+# Page: https://elikalinn.com/resources/acquirer-system-specification/
+openapi: 3.1.0
+info:
+  title: Tidewell merchant API, disputes and payouts (fictional acquirer)
+  version: 1.0.0
+  description: |
+    What a merchant's program can read and do after the sale: answer disputes, read payouts and
+    statements, choose where webhooks go.
+
+    **Amounts** are whole numbers of minor units, as in the gateway API: AED 410.00 is `41000`.
+    Amounts that may be negative have the type `SignedAmount`. Everything here is in AED, the
+    settlement currency of the example.
+
+    **A key belongs to one merchant.** It never shows the data of another one: an unknown number and
+    a number of another merchant give the same 404.
+
+    **Idempotency.** Every POST needs an `Idempotency-Key`, valid for 72 hours. The first answer with
+    status 2xx is stored and returned again for the same key and the same body, with the header
+    `Idempotent-Replayed: true`. A refused request (4xx) does not use up the key. The same key with
+    another body gives 422; the same key while the first request is still running gives 409.
+    PATCH and DELETE need no key: repeating them changes nothing.
+
+    **Errors** use `application/problem+json` (RFC 9457) with one extra field, `code`, for programs.
+    Codes added by this file: `dispute_not_found`, `evidence_not_found`, `payout_not_found`,
+    `statement_not_found`, `endpoint_not_found`, `message_not_found`, `evidence_missing`,
+    `file_type_not_accepted`, `file_too_large`, `malware_found`, `cursor_invalid`.
+    Codes used as in the gateway API: `state_conflict`, `card_number_not_accepted`,
+    `idempotency_key_missing`, `idempotency_key_reused`, `still_processing`, `unauthenticated`,
+    `not_allowed`, `too_many_requests`, `unknown_field`, `missing_field`, `invalid_type`.
+
+    **Lists** come in pages. `limit` is 50 unless you ask for another number. Send `next_cursor` back
+    as `cursor` until it is null.
+
+    **Dates** without a time are business dates in Dubai. Times are UTC.
+  license:
+    name: Free to use and change, with attribution to elikalinn.com
+    url: https://elikalinn.com/
+servers:
+  - url: https://api.tidewell.example
+    description: Does not exist. There is no mock for this part.
+tags:
+  - name: Disputes
+    description: Cases and the documents that answer them
+  - name: Payouts
+  - name: Statements
+  - name: Webhooks
+    description: Where messages go, and what happened to them
+security:
+  - apiKey: []
+
+paths:
+  /v1/disputes:
+    get:
+      tags: [Disputes]
+      operationId: listDisputes
+      summary: List disputes, the nearest merchant_due_by first
+      parameters:
+        - name: status
+          in: query
+          schema: {$ref: '#/components/schemas/DisputeStatus'}
+        - name: payment_id
+          in: query
+          schema: {type: string, pattern: '^pay_[0-9]{6}$'}
+        - name: merchant_due_before
+          in: query
+          description: Only cases with merchant_due_by before this date
+          schema: {type: string, format: date}
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of disputes
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, disputes, next_cursor]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  disputes:
+                    type: array
+                    items: {$ref: '#/components/schemas/Dispute'}
+                  next_cursor: {$ref: '#/components/schemas/NextCursor'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/disputes/{dispute_id}:
+    parameters:
+      - $ref: '#/components/parameters/DisputeId'
+    get:
+      tags: [Disputes]
+      operationId: getDispute
+      summary: Read one dispute in its current state
+      responses:
+        '200': {$ref: '#/components/responses/Dispute'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/disputes/{dispute_id}/evidence:
+    parameters:
+      - $ref: '#/components/parameters/DisputeId'
+    get:
+      tags: [Disputes]
+      operationId: listEvidence
+      summary: Documents of a dispute that passed the check
+      responses:
+        '200':
+          description: Documents, oldest first. A case holds at most 20, so there are no pages.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, evidence]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  evidence:
+                    type: array
+                    maxItems: 20
+                    items: {$ref: '#/components/schemas/Evidence'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+    post:
+      tags: [Disputes]
+      operationId: uploadEvidence
+      summary: Upload one document
+      description: |
+        Possible while the dispute has the status `action_required`; afterwards 409 `state_conflict`.
+        The answer comes after the scan. A file with malware or with a full card number is refused
+        with 422 and is not shown in the list.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [evidence_type, file]
+              additionalProperties: false
+              properties:
+                evidence_type: {$ref: '#/components/schemas/EvidenceType'}
+                file:
+                  description: PDF, JPEG or PNG, at most 10 MB (10,485,760 bytes)
+                  type: string
+                  contentMediaType: application/octet-stream
+            encoding:
+              file:
+                contentType: application/pdf, image/jpeg, image/png
+      responses:
+        '201':
+          description: Stored. The scan found nothing.
+          headers:
+            Idempotent-Replayed: {$ref: '#/components/headers/IdempotentReplayed'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Evidence'}
+              example:
+                id: evd_000001
+                dispute_id: dsp_000001
+                evidence_type: delivery_proof
+                file_name: delivery-note-DM-20418.pdf
+                media_type: application/pdf
+                size_bytes: 188742
+                sha256: 9dfe0036de7433cd1fcc28871a5702731c33b6ee9cf40196b39d4586513ae5b2
+                uploaded_at: '2026-10-14T06:20:00Z'
+                submitted_at: null
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/StillProcessing'}
+        '413': {$ref: '#/components/responses/Problem'}
+        '422':
+          description: The file or the request was refused
+          content:
+            application/problem+json:
+              schema: {$ref: '#/components/schemas/Problem'}
+              example:
+                type: https://api.tidewell.example/problems/card_number_not_accepted
+                title: Card number in the file
+                status: 422
+                code: card_number_not_accepted
+                detail: The file order-DM-20418.pdf contains a full card number. Cover all digits except the first six and the last four and upload it again.
+                field: file
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/disputes/{dispute_id}/evidence/{evidence_id}:
+    parameters:
+      - $ref: '#/components/parameters/DisputeId'
+      - $ref: '#/components/parameters/EvidenceId'
+    get:
+      tags: [Disputes]
+      operationId: getEvidence
+      summary: Read the record of one document
+      responses:
+        '200':
+          description: The record. The file itself is not returned.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Evidence'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/disputes/{dispute_id}/submissions:
+    parameters:
+      - $ref: '#/components/parameters/DisputeId'
+    post:
+      tags: [Disputes]
+      operationId: submitAnswer
+      summary: Say that the answer is complete
+      description: |
+        Status `action_required` becomes `in_review`. At least one document is needed, otherwise 422
+        `evidence_missing`. A Tidewell analyst reads the answer before it goes to the network, and may
+        set the case back to `action_required` with a new date.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false}
+      responses:
+        '201': {$ref: '#/components/responses/Dispute'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/StillProcessing'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/disputes/{dispute_id}/acceptances:
+    parameters:
+      - $ref: '#/components/parameters/DisputeId'
+    post:
+      tags: [Disputes]
+      operationId: acceptDispute
+      summary: Accept the claim. This cannot be taken back
+      description: Status `action_required` becomes `accepted`. The amount was debited when the case arrived, so no money moves now.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              additionalProperties: false
+              properties:
+                amount:
+                  description: The disputed amount, repeated by the caller. Another number gives 422 and nothing happens.
+                  $ref: '#/components/schemas/MinorAmount'
+            example:
+              amount: 120000
+      responses:
+        '201': {$ref: '#/components/responses/Dispute'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/StillProcessing'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+
+  /v1/payouts:
+    get:
+      tags: [Payouts]
+      operationId: listPayouts
+      summary: List payouts, the newest payout_date first
+      parameters:
+        - name: status
+          in: query
+          schema: {$ref: '#/components/schemas/PayoutStatus'}
+        - name: payout_date_from
+          in: query
+          schema: {type: string, format: date}
+        - name: payout_date_to
+          in: query
+          schema: {type: string, format: date}
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of payouts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, payouts, next_cursor]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  payouts:
+                    type: array
+                    items: {$ref: '#/components/schemas/Payout'}
+                  next_cursor: {$ref: '#/components/schemas/NextCursor'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/payouts/{payout_id}:
+    parameters:
+      - $ref: '#/components/parameters/PayoutId'
+    get:
+      tags: [Payouts]
+      operationId: getPayout
+      summary: Read one payout in its current state
+      responses:
+        '200':
+          description: The payout
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Payout'}
+              examples:
+                paid:
+                  summary: Five sales of 5 October, paid on 7 October
+                  value:
+                    id: po_000002
+                    settlement_date: '2026-10-06'
+                    payout_date: '2026-10-07'
+                    currency: AED
+                    gross: 137350
+                    msc: 1923
+                    other_fees: 0
+                    vat: 96
+                    chargebacks: 0
+                    reserve: 0
+                    brought_forward: 0
+                    net: 135331
+                    status: confirmed
+                    hold_reason: null
+                    replaces_payout_id: null
+                    bank_reference: TW-PO-000002
+                withDispute:
+                  summary: The dispute of AED 410.00 is taken from the sales
+                  value:
+                    id: po_000011
+                    settlement_date: '2026-10-13'
+                    payout_date: '2026-10-14'
+                    currency: AED
+                    gross: 52000
+                    msc: 728
+                    other_fees: 0
+                    vat: 36
+                    chargebacks: 41000
+                    reserve: 0
+                    brought_forward: 0
+                    net: 10236
+                    status: confirmed
+                    hold_reason: null
+                    replaces_payout_id: null
+                    bank_reference: TW-PO-000011
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/payouts/{payout_id}/lines:
+    parameters:
+      - $ref: '#/components/parameters/PayoutId'
+    get:
+      tags: [Payouts]
+      operationId: listPayoutLines
+      summary: The sales, refunds and disputes behind a payout
+      description: |
+        For all pages together: sales minus refunds is `gross`, dispute lines are `chargebacks`, and
+        the fees of the lines are `msc`. VAT is rounded once for the payout and is not shown by line.
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of lines
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, lines, next_cursor]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  lines:
+                    type: array
+                    items: {$ref: '#/components/schemas/PayoutLine'}
+                  next_cursor: {$ref: '#/components/schemas/NextCursor'}
+              example:
+                count: 5
+                lines:
+                  - {line_type: sale, record_id: '500001', payment_id: pay_000007, source_id: cap_000001, merchant_reference: DM-20417, arn: '79999996278000000310012', amount: 18000, msc: 252}
+                  - {line_type: sale, record_id: '500003', payment_id: pay_000001, source_id: cap_000005, merchant_reference: R-90211, arn: '79999996278000000310038', amount: 24500, msc: 343}
+                  - {line_type: sale, record_id: '500004', payment_id: pay_000008, source_id: cap_000002, merchant_reference: DM-20418, arn: '79999996278000000310046', amount: 41000, msc: 574}
+                  - {line_type: sale, record_id: '500006', payment_id: pay_000004, source_id: cap_000007, merchant_reference: R-90214, arn: '79999996278000000310061', amount: 41200, msc: 577}
+                  - {line_type: sale, record_id: '500007', payment_id: pay_000003, source_id: cap_000006, merchant_reference: R-90213, arn: '79999996278000000310079', amount: 12650, msc: 177}
+                next_cursor: null
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+
+  /v1/statements:
+    get:
+      tags: [Statements]
+      operationId: listStatements
+      summary: List statements, the newest period first
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of statements
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, statements, next_cursor]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  statements:
+                    type: array
+                    items: {$ref: '#/components/schemas/Statement'}
+                  next_cursor: {$ref: '#/components/schemas/NextCursor'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/statements/{statement_id}:
+    parameters:
+      - $ref: '#/components/parameters/StatementId'
+    get:
+      tags: [Statements]
+      operationId: getStatement
+      summary: Read the head of one statement
+      responses:
+        '200':
+          description: The statement
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Statement'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/statements/{statement_id}/lines:
+    parameters:
+      - $ref: '#/components/parameters/StatementId'
+    get:
+      tags: [Statements]
+      operationId: listStatementLines
+      summary: The movements of a statement in their order
+      description: The opening balance plus all lines is the closing balance.
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of lines
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, lines, next_cursor]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  lines:
+                    type: array
+                    items: {$ref: '#/components/schemas/StatementLine'}
+                  next_cursor: {$ref: '#/components/schemas/NextCursor'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/statements/{statement_id}/file:
+    parameters:
+      - $ref: '#/components/parameters/StatementId'
+    get:
+      tags: [Statements]
+      operationId: downloadStatement
+      summary: Download a statement for people (PDF) or for a spreadsheet (CSV)
+      parameters:
+        - name: format
+          in: query
+          required: true
+          schema: {type: string, enum: [csv, pdf]}
+      responses:
+        '200':
+          description: The file. The CSV has the fields of StatementLine, in UTF-8.
+          headers:
+            Content-Disposition:
+              required: true
+              schema: {type: string}
+          content:
+            text/csv:
+              schema: {type: string}
+            application/pdf:
+              schema: {type: string, contentMediaType: application/pdf}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+
+  /v1/webhook-endpoints:
+    get:
+      tags: [Webhooks]
+      operationId: listWebhookEndpoints
+      summary: Addresses that receive messages
+      responses:
+        '200':
+          description: All addresses. A merchant has at most 10, so there are no pages.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, endpoints]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  endpoints:
+                    type: array
+                    maxItems: 10
+                    items: {$ref: '#/components/schemas/WebhookEndpoint'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+    post:
+      tags: [Webhooks]
+      operationId: createWebhookEndpoint
+      summary: Add an address
+      description: The secret is in this answer and is never shown again. Repeating the request with the same key returns the endpoint without the secret.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url, event_types]
+              additionalProperties: false
+              properties:
+                url: {$ref: '#/components/schemas/HttpsUrl'}
+                event_types: {$ref: '#/components/schemas/EventTypes'}
+            example:
+              url: https://shop.dunebrook.example/tidewell
+              event_types: [payment.captured, payment.refunded, payout.sent, payout.returned, dispute.status_changed, statement.published]
+      responses:
+        '201':
+          description: Created
+          headers:
+            Idempotent-Replayed: {$ref: '#/components/headers/IdempotentReplayed'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WebhookEndpointCreated'}
+              example:
+                id: whe_000001
+                url: https://shop.dunebrook.example/tidewell
+                event_types: [payment.captured, payment.refunded, payout.sent, payout.returned, dispute.status_changed, statement.published]
+                status: active
+                created_at: '2026-09-22T06:00:00Z'
+                secret: whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXJlYWwtc2VjcmV0
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/StillProcessing'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/webhook-endpoints/{webhook_endpoint_id}:
+    parameters:
+      - $ref: '#/components/parameters/WebhookEndpointId'
+    get:
+      tags: [Webhooks]
+      operationId: getWebhookEndpoint
+      summary: Read one address
+      responses:
+        '200': {$ref: '#/components/responses/WebhookEndpoint'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+    patch:
+      tags: [Webhooks]
+      operationId: changeWebhookEndpoint
+      summary: Change address, types or status
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              minProperties: 1
+              additionalProperties: false
+              properties:
+                url: {$ref: '#/components/schemas/HttpsUrl'}
+                event_types: {$ref: '#/components/schemas/EventTypes'}
+                status: {type: string, enum: [active, paused]}
+            example:
+              status: paused
+      responses:
+        '200': {$ref: '#/components/responses/WebhookEndpoint'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+    delete:
+      tags: [Webhooks]
+      operationId: deleteWebhookEndpoint
+      summary: Remove an address. Messages that wait for it are dropped
+      responses:
+        '204':
+          description: Removed
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/webhook-messages:
+    get:
+      tags: [Webhooks]
+      operationId: listWebhookMessages
+      summary: What was sent, and with which result
+      parameters:
+        - name: status
+          in: query
+          schema: {$ref: '#/components/schemas/MessageStatus'}
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of messages, the newest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [count, messages, next_cursor]
+                additionalProperties: false
+                properties:
+                  count: {$ref: '#/components/schemas/Count'}
+                  messages:
+                    type: array
+                    items: {$ref: '#/components/schemas/WebhookMessage'}
+                  next_cursor: {$ref: '#/components/schemas/NextCursor'}
+              example:
+                count: 1
+                messages:
+                  - {id: msg_000009, webhook_endpoint_id: whe_000001, type: payout.sent, entity_id: po_000002, status: delivered, attempts: 3, last_answer: 200, next_attempt_at: null}
+                next_cursor: null
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+  /v1/webhook-messages/{webhook_message_id}/resends:
+    parameters:
+      - $ref: '#/components/parameters/WebhookMessageId'
+    post:
+      tags: [Webhooks]
+      operationId: resendWebhookMessage
+      summary: Send a message again, with the same webhook-id
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: {type: object, additionalProperties: false}
+      responses:
+        '202':
+          description: The message waits for its next sending
+          headers:
+            Idempotent-Replayed: {$ref: '#/components/headers/IdempotentReplayed'}
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/WebhookMessage'}
+        '400': {$ref: '#/components/responses/Problem'}
+        '401': {$ref: '#/components/responses/Unauthenticated'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/StillProcessing'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/TooManyRequests'}
+
+webhooks:
+  disputeEvent:
+    post:
+      tags: [Disputes]
+      operationId: disputeEvent
+      summary: Sent when another side has to act on a dispute, or when there is a result
+      description: |
+        The same message may arrive more than once, and messages may arrive in any order.
+        `webhook-id` stays the same when a message is repeated. A message without a 2xx answer is
+        repeated for 24 hours.
+      parameters:
+        - $ref: '#/components/parameters/WebhookId'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/DisputeEvent'}
+            example:
+              type: dispute.status_changed
+              occurred_at: '2026-10-12T05:20:00Z'
+              data:
+                id: dsp_000001
+                payment_id: pay_000008
+                merchant_reference: DM-20418
+                arn: '79999996278000000310046'
+                network: mastercard
+                reason_code: '4853'
+                amount: 41000
+                currency: AED
+                stage: chargeback
+                status: action_required
+                opened_on: '2026-10-12'
+                merchant_due_by: '2026-10-19'
+                closed_on: null
+      responses:
+        '200':
+          description: Received. Any other status means the message will be sent again.
+  payoutEvent:
+    post:
+      tags: [Payouts]
+      operationId: payoutEvent
+      summary: Sent when a payout is held, sent, returned or carried forward
+      parameters:
+        - $ref: '#/components/parameters/WebhookId'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PayoutEvent'}
+            example:
+              type: payout.sent
+              occurred_at: '2026-10-07T05:31:00Z'
+              data:
+                id: po_000002
+                settlement_date: '2026-10-06'
+                payout_date: '2026-10-07'
+                currency: AED
+                gross: 137350
+                msc: 1923
+                other_fees: 0
+                vat: 96
+                chargebacks: 0
+                reserve: 0
+                brought_forward: 0
+                net: 135331
+                status: sent
+                hold_reason: null
+                replaces_payout_id: null
+                bank_reference: TW-PO-000002
+      responses:
+        '200':
+          description: Received. Any other status means the message will be sent again.
+  statementEvent:
+    post:
+      tags: [Statements]
+      operationId: statementEvent
+      summary: Sent when a statement can be read
+      parameters:
+        - $ref: '#/components/parameters/WebhookId'
+        - $ref: '#/components/parameters/WebhookTimestamp'
+        - $ref: '#/components/parameters/WebhookSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/StatementEvent'}
+            example:
+              type: statement.published
+              occurred_at: '2026-11-01T02:00:00Z'
+              data:
+                id: stm_000001
+                period_from: '2026-10-01'
+                period_to: '2026-10-31'
+                currency: AED
+                opening_balance: 0
+                closing_balance: 0
+                version_no: 1
+                published_at: '2026-11-01T02:00:00Z'
+      responses:
+        '200':
+          description: Received. Any other status means the message will be sent again.
+
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: A full key may move money; a read key may only look.
+
+  headers:
+    IdempotentReplayed:
+      description: Present, with the value true, when the answer is a stored one.
+      schema: {type: string, const: 'true'}
+
+  parameters:
+    DisputeId:
+      name: dispute_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^dsp_[0-9]{6}$'}
+    EvidenceId:
+      name: evidence_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^evd_[0-9]{6}$'}
+    PayoutId:
+      name: payout_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^po_[0-9]{6}$'}
+    StatementId:
+      name: statement_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^stm_[0-9]{6}$'}
+    WebhookEndpointId:
+      name: webhook_endpoint_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^whe_[0-9]{6}$'}
+    WebhookMessageId:
+      name: webhook_message_id
+      in: path
+      required: true
+      schema: {type: string, pattern: '^msg_[0-9]{6}$'}
+    Cursor:
+      name: cursor
+      in: query
+      description: The next_cursor of the page before. Its content has no meaning for the caller.
+      schema: {type: string, maxLength: 200}
+    Limit:
+      name: limit
+      in: query
+      schema: {type: integer, minimum: 1, maximum: 100, default: 50}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: New for every new operation, unchanged when the same operation is repeated.
+      schema: {type: string, minLength: 1, maxLength: 64}
+    WebhookId:
+      name: webhook-id
+      in: header
+      required: true
+      schema: {type: string}
+    WebhookTimestamp:
+      name: webhook-timestamp
+      in: header
+      required: true
+      description: Seconds since 1 January 1970, UTC.
+      schema: {type: string, pattern: '^[0-9]+$'}
+    WebhookSignature:
+      name: webhook-signature
+      in: header
+      required: true
+      description: |
+        `v1,` and the base64 of HMAC-SHA256 over `webhook-id.webhook-timestamp.body`, with the
+        base64-decoded webhook secret as the key. The scheme follows Standard Webhooks.
+      schema: {type: string}
+
+  responses:
+    Dispute:
+      description: The dispute in its current state
+      headers:
+        Idempotent-Replayed: {$ref: '#/components/headers/IdempotentReplayed'}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Dispute'}
+          example:
+            id: dsp_000001
+            payment_id: pay_000008
+            merchant_reference: DM-20418
+            arn: '79999996278000000310046'
+            network: mastercard
+            reason_code: '4853'
+            amount: 41000
+            currency: AED
+            stage: chargeback
+            status: in_review
+            opened_on: '2026-10-12'
+            merchant_due_by: '2026-10-19'
+            closed_on: null
+    WebhookEndpoint:
+      description: The address, without its secret
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/WebhookEndpoint'}
+    Problem:
+      description: The request was not carried out. After 504 the result is unknown.
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    Unauthenticated:
+      description: No valid key, or no valid signature
+      headers:
+        WWW-Authenticate:
+          required: true
+          schema: {type: string}
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    StillProcessing:
+      description: The state does not allow the request (`state_conflict`), or the first request with this key is still running (`still_processing`, with Retry-After)
+      headers:
+        Retry-After:
+          schema: {type: integer, minimum: 1}
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+    TooManyRequests:
+      description: Nothing was processed. Wait as long as Retry-After says.
+      headers:
+        Retry-After:
+          required: true
+          schema: {type: integer, minimum: 1}
+      content:
+        application/problem+json:
+          schema: {$ref: '#/components/schemas/Problem'}
+
+  schemas:
+    MinorAmount:
+      description: Whole number of minor units
+      type: integer
+      minimum: 1
+      maximum: 99999999
+    SignedAmount:
+      description: Whole number of minor units, may be zero or negative
+      type: integer
+    Currency:
+      type: string
+      enum: [AED, SAR, QAR, USD, KWD, BHD, OMR]
+    Count:
+      description: Number of items in this answer
+      type: integer
+      minimum: 0
+    NextCursor:
+      description: Send it as cursor to get the next page; null on the last one
+      type: [string, 'null']
+    HttpsUrl:
+      type: string
+      format: uri
+      pattern: '^https://'
+      maxLength: 500
+    Network:
+      type: string
+      enum: [visa, mastercard, jaywan]
+    DisputeStatus:
+      description: Who has to act now, or the result. A case that Tidewell has not matched yet is not shown.
+      type: string
+      enum: [action_required, in_review, responded, won, lost, accepted]
+    Dispute:
+      type: object
+      required: [id, payment_id, merchant_reference, arn, network, reason_code, amount, currency, stage, status,
+                 opened_on, merchant_due_by, closed_on]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^dsp_[0-9]{6}$'}
+        payment_id: {type: string, pattern: '^pay_[0-9]{6}$'}
+        merchant_reference: {type: string}
+        arn:
+          description: Acquirer reference number of the disputed clearing record, 23 digits
+          type: string
+          pattern: '^[0-9]{23}$'
+        network: {$ref: '#/components/schemas/Network'}
+        reason_code:
+          description: Code of the network. Null for Jaywan, whose codes are not public.
+          type: [string, 'null']
+        amount: {$ref: '#/components/schemas/MinorAmount'}
+        currency: {$ref: '#/components/schemas/Currency'}
+        stage:
+          description: How far the case has gone at the network
+          type: string
+          enum: [chargeback, pre-arbitration, arbitration]
+        status: {$ref: '#/components/schemas/DisputeStatus'}
+        opened_on: {type: string, format: date}
+        merchant_due_by:
+          description: Last day for the merchant's answer. Tidewell's own date at the network is later and is not shown.
+          type: [string, 'null']
+          format: date
+        closed_on:
+          type: [string, 'null']
+          format: date
+    EvidenceType:
+      type: string
+      enum: [receipt, delivery_proof, refund_proof, terms, translation, other]
+    Evidence:
+      type: object
+      required: [id, dispute_id, evidence_type, file_name, media_type, size_bytes, sha256, uploaded_at, submitted_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^evd_[0-9]{6}$'}
+        dispute_id: {type: string, pattern: '^dsp_[0-9]{6}$'}
+        evidence_type: {$ref: '#/components/schemas/EvidenceType'}
+        file_name: {type: string}
+        media_type: {type: string, enum: [application/pdf, image/jpeg, image/png]}
+        size_bytes: {type: integer, minimum: 1, maximum: 10485760}
+        sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+        uploaded_at: {type: string, format: date-time}
+        submitted_at:
+          description: When it went to the network with the answer; null before that
+          type: [string, 'null']
+          format: date-time
+    PayoutStatus:
+      type: string
+      enum: [calculated, held, released, sent, confirmed, returned, carried_forward]
+    Payout:
+      description: net = gross − msc − other_fees − vat − chargebacks − reserve + brought_forward
+      type: object
+      required: [id, settlement_date, payout_date, currency, gross, msc, other_fees, vat, chargebacks, reserve,
+                 brought_forward, net, status, hold_reason, replaces_payout_id, bank_reference]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^po_[0-9]{6}$'}
+        settlement_date: {type: string, format: date}
+        payout_date: {type: string, format: date}
+        currency: {$ref: '#/components/schemas/Currency'}
+        gross:
+          description: Sales minus refunds
+          $ref: '#/components/schemas/SignedAmount'
+        msc:
+          description: Merchant service charges, without VAT
+          $ref: '#/components/schemas/SignedAmount'
+        other_fees:
+          description: For example dispute handling, without VAT
+          $ref: '#/components/schemas/SignedAmount'
+        vat:
+          description: VAT on msc and other_fees, rounded once
+          $ref: '#/components/schemas/SignedAmount'
+        chargebacks:
+          description: Disputes debited minus disputes given back
+          $ref: '#/components/schemas/SignedAmount'
+        reserve:
+          description: Kept as reserve minus reserve set free
+          $ref: '#/components/schemas/SignedAmount'
+        brought_forward:
+          description: Zero, or the negative rest of an earlier payout
+          $ref: '#/components/schemas/SignedAmount'
+        net: {$ref: '#/components/schemas/SignedAmount'}
+        status: {$ref: '#/components/schemas/PayoutStatus'}
+        hold_reason: {type: [string, 'null']}
+        replaces_payout_id:
+          description: The returned payout this one replaces
+          type: [string, 'null']
+          pattern: '^po_[0-9]{6}$'
+        bank_reference:
+          description: Reference on the merchant's bank statement; null before the file is sent
+          type: [string, 'null']
+    PayoutLine:
+      type: object
+      required: [line_type, record_id, payment_id, source_id, merchant_reference, arn, amount, msc]
+      additionalProperties: false
+      properties:
+        line_type: {type: string, enum: [sale, refund, dispute_debited, dispute_given_back]}
+        record_id:
+          description: Number of the clearing record
+          type: string
+        payment_id: {type: string, pattern: '^pay_[0-9]{6}$'}
+        source_id:
+          description: The capture, refund or dispute behind the line
+          type: string
+          pattern: '^(cap|ref|dsp)_[0-9]{6}$'
+        merchant_reference: {type: string}
+        arn: {type: string, pattern: '^[0-9]{23}$'}
+        amount:
+          description: Always above zero; line_type gives the direction
+          $ref: '#/components/schemas/MinorAmount'
+        msc: {type: integer, minimum: 0}
+    Statement:
+      type: object
+      required: [id, period_from, period_to, currency, opening_balance, closing_balance, version_no, published_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^stm_[0-9]{6}$'}
+        period_from: {type: string, format: date}
+        period_to: {type: string, format: date}
+        currency: {$ref: '#/components/schemas/Currency'}
+        opening_balance: {$ref: '#/components/schemas/SignedAmount'}
+        closing_balance:
+          description: Negative if the merchant owes money
+          $ref: '#/components/schemas/SignedAmount'
+        version_no: {type: integer, minimum: 1}
+        published_at: {type: string, format: date-time}
+    StatementLine:
+      type: object
+      required: [line_no, payout_id, line_type, booked_on, amount, description]
+      additionalProperties: false
+      properties:
+        line_no: {type: integer, minimum: 1}
+        payout_id: {type: string, pattern: '^po_[0-9]{6}$'}
+        line_type:
+          type: string
+          enum: [sales, refunds, msc, other_fees, vat, chargebacks, reserve, payout, payout_returned]
+        booked_on: {type: string, format: date}
+        amount:
+          description: Plus for the merchant, minus against
+          $ref: '#/components/schemas/SignedAmount'
+        description: {type: string}
+    EventTypes:
+      type: array
+      minItems: 1
+      uniqueItems: true
+      items:
+        type: string
+        enum: [payment.authorised, payment.captured, payment.declined, payment.voided, payment.refunded,
+               payout.held, payout.sent, payout.returned, payout.carried_forward, statement.published,
+               dispute.status_changed]
+    WebhookEndpoint:
+      type: object
+      required: [id, url, event_types, status, created_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^whe_[0-9]{6}$'}
+        url: {$ref: '#/components/schemas/HttpsUrl'}
+        event_types: {$ref: '#/components/schemas/EventTypes'}
+        status:
+          description: Paused by the merchant, or by Tidewell after 24 hours of failures
+          type: string
+          enum: [active, paused]
+        created_at: {type: string, format: date-time}
+    WebhookEndpointCreated:
+      type: object
+      required: [id, url, event_types, status, created_at]
+      additionalProperties: false
+      properties:
+        id: {type: string, pattern: '^whe_[0-9]{6}$'}
+        url: {$ref: '#/components/schemas/HttpsUrl'}
+        event_types: {$ref: '#/components/schemas/EventTypes'}
+        status: {type: string, enum: [active, paused]}
+        created_at: {type: string, format: date-time}
+        secret:
+          description: Key for the signature. Only in the first answer.
+          type: string
+          pattern: '^whsec_'
+    MessageStatus:
+      description: failed means no 2xx answer for 24 hours
+      type: string
+      enum: [waiting, delivered, failed]
+    WebhookMessage:
+      type: object
+      required: [id, webhook_endpoint_id, type, entity_id, status, attempts, last_answer, next_attempt_at]
+      additionalProperties: false
+      properties:
+        id:
+          description: Sent as webhook-id, the same in every repeat
+          type: string
+          pattern: '^msg_[0-9]{6}$'
+        webhook_endpoint_id: {type: string, pattern: '^whe_[0-9]{6}$'}
+        type: {type: string}
+        entity_id:
+          description: The payment, payout, statement or dispute
+          type: string
+        status: {$ref: '#/components/schemas/MessageStatus'}
+        attempts: {type: integer, minimum: 0}
+        last_answer:
+          description: Last HTTP status; null if there was no answer
+          type: [integer, 'null']
+        next_attempt_at:
+          type: [string, 'null']
+          format: date-time
+    DisputeEvent:
+      type: object
+      required: [type, occurred_at, data]
+      additionalProperties: false
+      properties:
+        type: {type: string, enum: [dispute.status_changed]}
+        occurred_at: {type: string, format: date-time}
+        data: {$ref: '#/components/schemas/Dispute'}
+    PayoutEvent:
+      type: object
+      required: [type, occurred_at, data]
+      additionalProperties: false
+      properties:
+        type: {type: string, enum: [payout.held, payout.sent, payout.returned, payout.carried_forward]}
+        occurred_at: {type: string, format: date-time}
+        data: {$ref: '#/components/schemas/Payout'}
+    StatementEvent:
+      type: object
+      required: [type, occurred_at, data]
+      additionalProperties: false
+      properties:
+        type: {type: string, enum: [statement.published]}
+        occurred_at: {type: string, format: date-time}
+        data: {$ref: '#/components/schemas/Statement'}
+    Problem:
+      type: object
+      required: [type, title, status, code, detail]
+      additionalProperties: false
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        code: {description: Stable text for programs, type: string}
+        detail: {type: string}
+        field: {type: string}

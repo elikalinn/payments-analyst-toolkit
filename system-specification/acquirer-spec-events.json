@@ -1,0 +1,501 @@
+[
+  {
+    "event_id": "EVT000036",
+    "type": "payment.authorised",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 05:12:02",
+    "entity": "payments",
+    "entity_id": "pay_000001",
+    "data": {
+      "payment_id": "pay_000001",
+      "terminal_id": "TW000101",
+      "merchant_reference": "R-90211",
+      "amount": 24500,
+      "currency": "AED",
+      "status": "authorised",
+      "expires_at_utc": "2026-10-12 05:12:00",
+      "previous_status": "processing"
+    }
+  },
+  {
+    "event_id": "EVT000037",
+    "type": "payment.declined",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 05:40:02",
+    "entity": "payments",
+    "entity_id": "pay_000002",
+    "data": {
+      "payment_id": "pay_000002",
+      "terminal_id": "TW000101",
+      "merchant_reference": "R-90212",
+      "amount": 8800,
+      "currency": "AED",
+      "status": "declined",
+      "previous_status": "processing"
+    }
+  },
+  {
+    "event_id": "EVT000047",
+    "type": "payment.captured",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 13:00:00",
+    "entity": "payments",
+    "entity_id": "pay_000007",
+    "data": {
+      "payment_id": "pay_000007",
+      "terminal_id": "TW000191",
+      "merchant_reference": "DM-20417",
+      "amount": 30000,
+      "currency": "AED",
+      "amount_captured": 18000,
+      "amount_released": 0,
+      "status": "partially_captured",
+      "previous_status": "authorised"
+    }
+  },
+  {
+    "event_id": "EVT000044",
+    "type": "payment.voided",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 07:47:00",
+    "entity": "payments",
+    "entity_id": "pay_000005",
+    "data": {
+      "payment_id": "pay_000005",
+      "terminal_id": "TW000101",
+      "merchant_reference": "R-90215",
+      "amount": 5700,
+      "currency": "AED",
+      "amount_released": 5700,
+      "status": "voided",
+      "previous_status": "authorised"
+    }
+  },
+  {
+    "event_id": "EVT000126",
+    "type": "payment.expired",
+    "version": 1,
+    "occurred_at_utc": "2026-10-12 11:00:00",
+    "entity": "payments",
+    "entity_id": "pay_000010",
+    "data": {
+      "payment_id": "pay_000010",
+      "terminal_id": "TW000191",
+      "merchant_reference": "DM-20419",
+      "amount": 7500,
+      "currency": "AED",
+      "amount_released": 7500,
+      "expires_at_utc": "2026-10-12 11:00:00",
+      "status": "expired",
+      "previous_status": "authorised"
+    }
+  },
+  {
+    "event_id": "EVT000091",
+    "type": "payment.refunded",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 06:15:00",
+    "entity": "payments",
+    "entity_id": "pay_000007",
+    "data": {
+      "payment_id": "pay_000007",
+      "merchant_reference": "DM-20417",
+      "amount": 30000,
+      "currency": "AED",
+      "amount_captured": 27000,
+      "amount_refunded": 5000,
+      "status": "partially_refunded",
+      "previous_status": "captured"
+    }
+  },
+  {
+    "event_id": "EVT000038",
+    "type": "attempt.timed_out",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 06:05:19",
+    "entity": "payment_attempts",
+    "entity_id": "att_000003",
+    "data": {
+      "attempt_id": "att_000003",
+      "payment_id": "pay_000003",
+      "attempt_no": 1,
+      "network": "Jaywan",
+      "outcome": "timed_out",
+      "started_at_utc": "2026-10-05 06:05:00",
+      "finished_at_utc": "2026-10-05 06:05:19"
+    }
+  },
+  {
+    "event_id": "EVT000039",
+    "type": "reversal.acknowledged",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 06:06:21",
+    "entity": "reversals",
+    "entity_id": "rev_000001",
+    "data": {
+      "reversal_id": "rev_000001",
+      "auth_id": 3,
+      "kind": "full",
+      "reason": "timeout",
+      "amount": 12650,
+      "times_sent": 2,
+      "acknowledged_at_utc": "2026-10-05 06:06:21"
+    }
+  },
+  {
+    "event_id": "EVT000092",
+    "type": "refund.approval_requested",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 07:00:00",
+    "entity": "refunds",
+    "entity_id": "ref_000002",
+    "data": {
+      "refund_id": "ref_000002",
+      "payment_id": "pay_000011",
+      "amount": 35000,
+      "status": "awaiting_approval",
+      "requested_by": "U301",
+      "requested_at_utc": "2026-10-07 07:00:00",
+      "previous_status": "requested"
+    }
+  },
+  {
+    "event_id": "EVT000096",
+    "type": "refund.cancelled",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 11:00:00",
+    "entity": "refunds",
+    "entity_id": "ref_000003",
+    "data": {
+      "refund_id": "ref_000003",
+      "payment_id": "pay_000001",
+      "amount": 24500,
+      "status": "cancelled",
+      "requested_by": "U101",
+      "previous_status": "awaiting_approval"
+    }
+  },
+  {
+    "event_id": "EVT000095",
+    "type": "refund.failed",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 09:00:00",
+    "entity": "refunds",
+    "entity_id": "ref_000004",
+    "data": {
+      "refund_id": "ref_000004",
+      "payment_id": "pay_000006",
+      "amount": 2800,
+      "status": "failed",
+      "previous_status": "requested"
+    }
+  },
+  {
+    "event_id": "EVT000059",
+    "type": "clearing.batch_sent",
+    "version": 1,
+    "occurred_at_utc": "2026-10-05 19:00:00",
+    "entity": "clearing_batches",
+    "entity_id": "CB000001",
+    "data": {
+      "clearing_batch_id": "CB000001",
+      "network": "Visa",
+      "file_sequence": 1,
+      "clearing_date": "2026-10-05",
+      "record_count": 3,
+      "total_amount": 162500,
+      "status": "sent"
+    }
+  },
+  {
+    "event_id": "EVT000101",
+    "type": "clearing.record_rejected",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 19:40:00",
+    "entity": "presentments",
+    "entity_id": "500015",
+    "data": {
+      "clearing_id": 500015,
+      "clearing_batch_id": "CB000007",
+      "network": "Mastercard",
+      "amount": 35000,
+      "rrn": "628008000018",
+      "reject_reason": "Reference to the original purchase is missing",
+      "record_status": "rejected"
+    }
+  },
+  {
+    "event_id": "EVT000065",
+    "type": "settlement.received",
+    "version": 1,
+    "occurred_at_utc": "2026-10-06 11:00:00",
+    "entity": "scheme_settlement",
+    "entity_id": "Visa/2026-10-06",
+    "data": {
+      "network": "Visa",
+      "settlement_date": "2026-10-06",
+      "presentment_count": 3,
+      "net": 160773,
+      "received_on": "2026-10-06",
+      "bank_reference": "VI-20261006"
+    }
+  },
+  {
+    "event_id": "EVT000082",
+    "type": "payout.held",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 03:30:00",
+    "entity": "merchant_payouts",
+    "entity_id": "po_000003",
+    "data": {
+      "payout_id": "po_000003",
+      "merchant_id": "M003",
+      "payout_date": "2026-10-07",
+      "net": 135919,
+      "status": "held",
+      "hold_reason": "First payout: orders not yet checked",
+      "previous_status": "calculated"
+    }
+  },
+  {
+    "event_id": "EVT000062",
+    "type": "payout.released",
+    "version": 1,
+    "occurred_at_utc": "2026-10-06 05:00:00",
+    "entity": "merchant_payouts",
+    "entity_id": "po_000001",
+    "data": {
+      "payout_id": "po_000001",
+      "merchant_id": "M002",
+      "payout_date": "2026-10-06",
+      "net": 2756,
+      "status": "released",
+      "previous_status": "calculated"
+    }
+  },
+  {
+    "event_id": "EVT000063",
+    "type": "payout.sent",
+    "version": 1,
+    "occurred_at_utc": "2026-10-06 05:31:00",
+    "entity": "merchant_payouts",
+    "entity_id": "po_000001",
+    "data": {
+      "payout_id": "po_000001",
+      "merchant_id": "M002",
+      "bank_account_id": "BA0002",
+      "payout_date": "2026-10-06",
+      "net": 2756,
+      "status": "sent",
+      "bank_reference": "TW-PO-000001",
+      "previous_status": "released"
+    }
+  },
+  {
+    "event_id": "EVT000064",
+    "type": "payout.confirmed",
+    "version": 1,
+    "occurred_at_utc": "2026-10-07 02:30:00",
+    "entity": "merchant_payouts",
+    "entity_id": "po_000001",
+    "data": {
+      "payout_id": "po_000001",
+      "merchant_id": "M002",
+      "payout_date": "2026-10-06",
+      "net": 2756,
+      "status": "confirmed",
+      "bank_reference": "TW-PO-000001",
+      "previous_status": "sent"
+    }
+  },
+  {
+    "event_id": "EVT000110",
+    "type": "payout.returned",
+    "version": 1,
+    "occurred_at_utc": "2026-10-08 07:30:00",
+    "entity": "merchant_payouts",
+    "entity_id": "po_000001",
+    "data": {
+      "payout_id": "po_000001",
+      "merchant_id": "M002",
+      "bank_account_id": "BA0002",
+      "net": 2756,
+      "status": "returned",
+      "bank_reference": "TW-PO-000001",
+      "previous_status": "confirmed"
+    }
+  },
+  {
+    "event_id": "EVT000123",
+    "type": "payout.carried_forward",
+    "version": 1,
+    "occurred_at_utc": "2026-10-12 03:30:00",
+    "entity": "merchant_payouts",
+    "entity_id": "po_000009",
+    "data": {
+      "payout_id": "po_000009",
+      "merchant_id": "M003",
+      "settlement_date": "2026-10-09",
+      "net": -35000,
+      "status": "carried_forward",
+      "previous_status": "calculated"
+    }
+  },
+  {
+    "event_id": "EVT000152",
+    "type": "statement.published",
+    "version": 1,
+    "occurred_at_utc": "2026-11-01 02:00:00",
+    "entity": "statements",
+    "entity_id": "stm_000001",
+    "data": {
+      "statement_id": "stm_000001",
+      "merchant_id": "M001",
+      "period_from": "2026-10-01",
+      "period_to": "2026-10-31",
+      "closing_balance": 0,
+      "version_no": 1
+    }
+  },
+  {
+    "event_id": "EVT000153",
+    "type": "tax_invoice.issued",
+    "version": 1,
+    "occurred_at_utc": "2026-11-01 02:00:00",
+    "entity": "tax_invoices",
+    "entity_id": "TI-2026-10-M001",
+    "data": {
+      "tax_invoice_id": "TI-2026-10-M001",
+      "merchant_id": "M001",
+      "kind": "tax_invoice",
+      "period_from": "2026-10-01",
+      "period_to": "2026-10-31",
+      "taxable_amount": 3242,
+      "vat_amount": 161
+    }
+  },
+  {
+    "event_id": "EVT000127",
+    "type": "dispute.received",
+    "version": 1,
+    "occurred_at_utc": "2026-10-12 02:10:00",
+    "entity": "disputes",
+    "entity_id": "dsp_000001",
+    "data": {
+      "dispute_id": "dsp_000001",
+      "clearing_id": 500004,
+      "network": "Mastercard",
+      "reason_code": "4853",
+      "amount": 41000,
+      "stage": "chargeback",
+      "opened_on": "2026-10-12",
+      "due_by": "2026-11-26"
+    }
+  },
+  {
+    "event_id": "EVT000128",
+    "type": "dispute.status_changed",
+    "version": 1,
+    "occurred_at_utc": "2026-10-12 05:20:00",
+    "entity": "disputes",
+    "entity_id": "dsp_000001",
+    "data": {
+      "dispute_id": "dsp_000001",
+      "stage": "chargeback",
+      "status": "action_required",
+      "amount": 41000,
+      "merchant_due_by": "2026-10-19",
+      "previous_status": "received"
+    }
+  },
+  {
+    "event_id": "EVT000140",
+    "type": "evidence.scanned",
+    "version": 1,
+    "occurred_at_utc": "2026-10-14 06:20:00",
+    "entity": "evidence_documents",
+    "entity_id": "evd_000001",
+    "data": {
+      "evidence_id": "evd_000001",
+      "dispute_id": "dsp_000001",
+      "evidence_type": "delivery_proof",
+      "size_bytes": 188742,
+      "scan_result": "clean"
+    }
+  },
+  {
+    "event_id": "EVT000002",
+    "type": "merchant.status_changed",
+    "version": 1,
+    "occurred_at_utc": "2025-08-27 08:00:00",
+    "entity": "merchants",
+    "entity_id": "M001",
+    "data": {
+      "merchant_id": "M001",
+      "status": "approved",
+      "risk_class": "low",
+      "previous_status": "application"
+    }
+  },
+  {
+    "event_id": "EVT000003",
+    "type": "merchant.bank_account_confirmed",
+    "version": 1,
+    "occurred_at_utc": "2025-08-30 07:00:00",
+    "entity": "merchant_bank_accounts",
+    "entity_id": "BA0001",
+    "data": {
+      "bank_account_id": "BA0001",
+      "merchant_id": "M001",
+      "status": "confirmed",
+      "proposed_by": "U002",
+      "confirmed_by": "U003",
+      "valid_from": "2025-08-31"
+    }
+  },
+  {
+    "event_id": "EVT000015",
+    "type": "terminal.status_changed",
+    "version": 1,
+    "occurred_at_utc": "2025-09-01 06:00:00",
+    "entity": "terminals",
+    "entity_id": "TW000101",
+    "data": {
+      "terminal_id": "TW000101",
+      "outlet_id": "OUT001",
+      "model": "P1",
+      "status": "ready",
+      "previous_status": "registered"
+    }
+  },
+  {
+    "event_id": "EVT000001",
+    "type": "rule_version.activated",
+    "version": 1,
+    "occurred_at_utc": "2026-09-30 20:00:00",
+    "entity": "rule_versions",
+    "entity_id": "RV-0004",
+    "data": {
+      "rule_version_id": "RV-0004",
+      "rule_set": "payout_policy",
+      "version": "2026-10",
+      "valid_from": "2026-10-01",
+      "approved_by": "U003"
+    }
+  },
+  {
+    "event_id": "EVT000169",
+    "type": "calendar.day_changed",
+    "version": 1,
+    "occurred_at_utc": "2026-11-24 08:00:00",
+    "entity": "calendar_days",
+    "entity_id": "UAE banks/2026-12-02",
+    "data": {
+      "calendar": "UAE banks",
+      "calendar_date": "2026-12-02",
+      "is_business_day": 0,
+      "certainty": "announced",
+      "source": "Public holidays of the UAE"
+    }
+  }
+]

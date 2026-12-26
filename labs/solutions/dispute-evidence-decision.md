@@ -68,4 +68,4 @@ The packs are messier, but the order of work is the same: deadline, record, rule
 ## Sources
 
 - Visa. [Visa Core Rules and Visa Product and Service Rules](https://usa.visa.com/content/dam/VCOM/download/about-visa/visa-rules-public.pdf), 24 October 2026: sections 11.3.2, 11.3.3 and 11.6.1; tables 11-29, 11-32, 11-83 and 11-95.
-- Mastercard. [Chargeback Guide, Merchant Edition](https://www.mastercard.com/content/dam/public/mastercardcom/na/global-site/documents/chargeback-guide.pdf), 13 May 2025: Cardholder Dispute (4853), Refund Not Processed and Cardholder Dispute of a Recurring Transaction; Rights and Obligations.
+- Mastercard. Chargeback Guide Merchant Edition, 19 May 2026, the last edition published openly (4853: Refund Not Processed and Cardholder Dispute of a Recurring Transaction; Rights and Obligations); Mastercard's rules page: https://www.mastercard.com/us/en/business/support/rules.html

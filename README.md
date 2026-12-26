@@ -17,6 +17,8 @@ Everything here comes from [elikalinn.com](https://elikalinn.com/), where each f
 | [`templates/`](templates/) | A business requirements document, an end-to-end test matrix and two checklists | [Templates](https://elikalinn.com/resources/templates/) |
 | [`api/`](api/) | An OpenAPI description of a fictional payment gateway, a Postman collection and a local mock server | [API testing for payment analysts](https://elikalinn.com/guides/api-testing-for-payment-analysts/) |
 | [`metrics/`](metrics/) | A dictionary of payment metrics: definition, numerator, denominator, exclusions | [Payment metrics and reporting](https://elikalinn.com/guides/payments-metrics-and-reporting/) |
+| [`requirements/`](requirements/) | 256 requirements for card acquiring in 16 modules, each with its source and a way to test it | [Requirements library](https://elikalinn.com/resources/acquiring-requirements-library/) |
+| [`system-specification/`](system-specification/) | A worked system specification of an acquirer: data model, states, interfaces, API, events, decisions | [System specification example](https://elikalinn.com/resources/acquirer-system-specification/) |
 
 ## Ten minutes to something useful
 

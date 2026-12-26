@@ -539,16 +539,16 @@ Note: None","Inject the request without any verification.","Three requests of AE
 "47","","","","","","Inject the wallet request with the on-device flag.","",""
 "47","","","","","","Check: issuer.","","First declined and flagged to fraud monitoring with acquirer and terminal ID; second and third approved."
 "47","","","","","","Check: back office.","Fields: DE 4, DE 52, tag 9F34, on-device verification flag","The decline report shows one payment with reason ""above the limit, no verification""."
-"48","Manual","CTL-005 Contactless transaction limit sends the customer to the chip","Medium","card-payments;contactless-and-cvm-limits;boundary;full-set","Preconditions: CTLS_TXN_LIMIT = AED 5,000.00 loaded.
+"48","Manual","CTL-005 No ceiling on the amount of a tap","Medium","card-payments;contactless-and-cvm-limits;positive;full-set","Preconditions: CTLS_TXN_LIMIT off or at its highest value for Visa and Mastercard.
 Run by: Acquirer
 Parameters to set: CTLS_TXN_LIMIT
-Rule source: Practice, no public rule cited. Guide: POS terminals: parameters and keys
-Automation hint: Two-amount script; read the parameter from the terminal first.
-Note: None","Tap for AED 5,000.00.","C11; T01; AED 5,000.00 and AED 5,000.01.",""
+Rule source: Visa Rules 5.6.1.1, table 5-7; Mastercard TPR 4.4; Guide: POS terminals: parameters and keys
+Automation hint: Two-amount script per kernel; compare the loaded value with the scheme document.
+Note: None","Read the kernel transaction limit from the terminal.","C11; T01; AED 5,000.00 and AED 5,000.01.",""
+"48","","","","","","Tap for AED 5,000.00.","",""
 "48","","","","","","Tap for AED 5,000.01.","",""
-"48","","","","","","Insert the card for the second amount.","",""
-"48","","","","","","Check: terminal or page.","","First amount: PIN, then APPROVED. Second amount: INSERT CARD after the tap, then chip and PIN APPROVED."
-"48","","","","","","Check: acquirer or gateway.","","No contactless request above AED 5,000.00."
+"48","","","","","","Check: terminal or page.","","Both amounts: PIN after the tap, then APPROVED; the terminal does not ask to insert the card."
+"48","","","","","","Check: acquirer or gateway.","","Two contactless requests, each with DE 52."
 "48","","","","","","Check: issuer.","Fields: Kernel transaction limit, DE 4, DE 22","Two approvals, two holds."
 "49","Manual","CTL-006 Smallest amount and zero","Low","card-payments;contactless-and-cvm-limits;boundary;full-set","Preconditions: T01 idle.
 Run by: Acquirer

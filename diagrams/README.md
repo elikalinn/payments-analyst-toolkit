@@ -5,7 +5,7 @@ Eight card payment processes that analysts redraw on almost every project, and f
 | Diagram | Files | Guide |
 |---|---|---|
 | Card authorisation, four-party model | [draw.io](01-authorisation-four-party.drawio) · [SVG](01-authorisation-four-party.svg) · [PNG](01-authorisation-four-party.png) | [The authorisation route, end to end](https://elikalinn.com/guides/authorisation-route/) |
-| Clearing and settlement, day 0 to day N | [draw.io](02-clearing-settlement-timeline.drawio) · [SVG](02-clearing-settlement-timeline.svg) · [PNG](02-clearing-settlement-timeline.png) | [Clearing](https://elikalinn.com/guides/clearing-after-approval/) |
+| Clearing and settlement, day 0 to day N | [draw.io](02-clearing-settlement-timeline.drawio) · [SVG](02-clearing-settlement-timeline.svg) · [PNG](02-clearing-settlement-timeline.png) | [Card payment clearing](https://elikalinn.com/guides/clearing-after-approval/) |
 | Reversal, void and refund | [draw.io](03-reversal-void-refund.drawio) · [SVG](03-reversal-void-refund.svg) · [PNG](03-reversal-void-refund.png) | [Reversals, voids and refunds](https://elikalinn.com/guides/reversals-voids-refunds/) |
 | Chargeback lifecycle, Visa and Mastercard | [draw.io](04-chargeback-lifecycle.drawio) · [SVG](04-chargeback-lifecycle.svg) · [PNG](04-chargeback-lifecycle.png) | [Disputes and chargebacks in the UAE](https://elikalinn.com/guides/disputes-chargebacks-uae/) |
 | Wallet token provisioning and payment | [draw.io](05-wallet-token-provisioning-payment.drawio) · [SVG](05-wallet-token-provisioning-payment.svg) · [PNG](05-wallet-token-provisioning-payment.png) | [Tokenisation and digital wallets](https://elikalinn.com/guides/tokenisation-and-wallets/) |

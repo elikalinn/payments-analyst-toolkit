@@ -12,7 +12,7 @@ You have the table, a clean file from the networks and Tuesday's transactions. T
 
 [Host table](host-table.csv) · [network file](network-file.csv) · [transactions](transactions.csv) (CSV) · [all three with an answer sheet (.xlsx)](workbook.xlsx)
 
-**All ranges are test data.** The first six digits come from public test card numbers; the issuer country and product attached to them are invented. Jaywan's ranges are not public, so 999901 to 999903 are placeholders: no real card starts with them. In Excel, use the workbook: opened directly, a CSV loses the leading zero of codes such as 05.
+**All ranges are test data.** The first six digits come from public test card numbers; the issuer country and product attached to them are invented. Al Etihad Payments does not publish Jaywan's ranges, so 999901 to 999903 are placeholders: no real card starts with them. In Excel, use the workbook: opened directly, a CSV loses the leading zero of codes such as 05.
 
 | File | Rows | Columns that need a word of explanation |
 |---|---|---|

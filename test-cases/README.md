@@ -33,7 +33,7 @@ Two sheets support the list. **Parameters** names 73 values, such as the fallbac
 |---|---|---|---|---|---|---|
 | Jaywan acceptance | 22 | 7 | 6 | 3 | 6 | 12 |
 | Co-badged routing | 21 | 10 | 8 | 2 | 1 | 9 |
-| Contactless and CVM limits | 24 | 5 | 10 | 7 | 2 | 6 |
+| Contactless and CVM limits | 24 | 6 | 10 | 6 | 2 | 6 |
 | Chip and fallback | 26 | 4 | 16 | 2 | 4 | 9 |
 | 3-D Secure | 25 | 8 | 10 | 1 | 6 | 11 |
 | Voids, reversals, refunds and time-outs | 34 | 7 | 12 | 5 | 10 | 15 |
@@ -44,9 +44,9 @@ Two sheets support the list. **Parameters** names 73 values, such as the fallbac
 | ATM | 23 | 5 | 8 | 3 | 7 | 6 |
 | Disputes | 23 | 8 | 6 | 8 | 1 | 10 |
 | Clearing, settlement and reconciliation | 35 | 8 | 12 | 9 | 6 | 9 |
-| **Total** | **322** | **98** | **119** | **54** | **51** | **115** |
+| **Total** | **322** | **99** | **119** | **53** | **51** | **115** |
 
-CVM is the cardholder verification method. CIT and MIT are payments started by the cardholder and by the merchant. 173 cases cite a public rule or specification; the other 149 follow the mechanics in the guides on elikalinn.com.
+CVM is the cardholder verification method. CIT and MIT are payments started by the cardholder and by the merchant. 174 cases cite a public rule or specification; the other 148 follow the mechanics in the guides on elikalinn.com.
 
 ## Choosing a subset
 
@@ -73,6 +73,6 @@ The files were checked for unique IDs, empty cells, near-duplicates, valid CSV a
 
 - **Jaywan.** Al Etihad Payments gives its rules, codes and message formats to participants only. 53 cases carry the note "Confirm against the AEP specification", and some stay blocked until you have the document.
 - **Not a certification script.** Schemes have their own mandatory tests; see [testing and scheme certification](https://elikalinn.com/guides/testing-and-scheme-certification/).
-- **Editions.** Visa rules of 24 October 2026, Mastercard Transaction Processing Rules of 9 June 2026, Mastercard Chargeback Guide of 13 May 2025; the rest are on sheet Traceability. Clauses are paraphrased.
-- **Test values.** Timers, limits and amounts are illustrative unless a rule stands beside them. The AED 500 limit without verification is from Visa's table for the UAE; no central bank text was found.
+- **Editions.** Visa rules of 24 October 2026, Mastercard Transaction Processing Rules of 9 June 2026, Mastercard Chargeback Guide of 19 May 2026; the rest are on sheet Traceability. Clauses are paraphrased.
+- **Test values.** Timers, limits and amounts are illustrative unless a rule stands beside them. The AED 500 limit without verification is from Visa's table for the UAE; no central bank text was found. Since 26 December 2026 case CTL-005 checks that a tap has no maximum amount, because Visa and Mastercard allow none at a POS terminal; the first version tested an AED 5,000 maximum.
 - **Not covered:** load, penetration tests, card production, transit aggregation, instalment plans and Aani.

@@ -1104,28 +1104,28 @@ h4. Details
 * *Automation hint:* Issuer host injection, three fixed messages.
 * *Note:* None
 * *Library ID:* CTL-004"
-"CTL-005","Task","CTL-005 Contactless transaction limit sends the customer to the chip","Medium","card-payments","contactless-and-cvm-limits","boundary","full-set","h4. Preconditions
-CTLS_TXN_LIMIT = AED 5,000.00 loaded.
+"CTL-005","Task","CTL-005 No ceiling on the amount of a tap","Medium","card-payments","contactless-and-cvm-limits","positive","full-set","h4. Preconditions
+CTLS_TXN_LIMIT off or at its highest value for Visa and Mastercard.
 h4. Test data
 C11; T01; AED 5,000.00 and AED 5,000.01.
 h4. Steps
+# Read the kernel transaction limit from the terminal.
 # Tap for AED 5,000.00.
 # Tap for AED 5,000.01.
-# Insert the card for the second amount.
 h4. Expected result
-* *Terminal or page:* First amount: PIN, then APPROVED. Second amount: INSERT CARD after the tap, then chip and PIN APPROVED.
-* *Acquirer or gateway:* No contactless request above AED 5,000.00.
+* *Terminal or page:* Both amounts: PIN after the tap, then APPROVED; the terminal does not ask to insert the card.
+* *Acquirer or gateway:* Two contactless requests, each with DE 52.
 * *Network or token service:* Not involved.
 * *Issuer:* Two approvals, two holds.
 * *Back office:* Not involved.
 h4. Fields to check
 Kernel transaction limit, DE 4, DE 22
 h4. Details
-* *Priority reason:* The limit is acquirer policy, and one extra zero changes it tenfold.
+* *Priority reason:* Visa and Mastercard allow no maximum for a tap at a POS terminal, and a value typed into this line refuses good sales.
 * *Run by:* Acquirer
 * *Parameters to set:* CTLS_TXN_LIMIT
-* *Rule source:* Practice, no public rule cited. Guide: POS terminals: parameters and keys
-* *Automation hint:* Two-amount script; read the parameter from the terminal first.
+* *Rule source:* Visa Rules 5.6.1.1, table 5-7; Mastercard TPR 4.4; Guide: POS terminals: parameters and keys
+* *Automation hint:* Two-amount script per kernel; compare the loaded value with the scheme document.
 * *Note:* None
 * *Library ID:* CTL-005"
 "CTL-006","Task","CTL-006 Smallest amount and zero","Low","card-payments","contactless-and-cvm-limits","boundary","full-set","h4. Preconditions

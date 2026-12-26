@@ -2,6 +2,14 @@
 
 Dates are the days of release. IDs of test cases, tasks and labs stay the same between versions.
 
+## 1.3.0 (2026-12-26)
+
+- New folder `requirements/`: 256 requirements for card acquiring in 16 modules, as a workbook, a CSV file and a CSV file for Jira.
+- New folder `system-specification/`: a worked example of a system specification for a card acquirer, with a data model, sample data, life cycles, interfaces, an OpenAPI description, events and a decision log.
+- Dispute rules now follow the Mastercard Chargeback Guide of 19 May 2026. Test cases, the evidence lab and the diagrams were checked against it. Mastercard took the guide off its public page in September 2026, so the links lead to its rules page.
+- Test case library: the check on the size of a contactless payment is corrected. Visa and Mastercard allow no upper limit in the reader; the limit without a PIN is a separate value.
+- Corrected values in the terminal parameter table, the merchant onboarding checklist, the acquirer migration checklist and one definition in the metric dictionary.
+
 ## 1.2.0 (2026-12-24)
 
 - New folder `api/`: OpenAPI description of a fictional payment gateway, a Postman collection with 40 requests and a mock server in one Python file.

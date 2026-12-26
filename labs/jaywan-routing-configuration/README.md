@@ -22,7 +22,7 @@ Little about Jaywan routing is public, so each requirement says where it comes f
 
 [Scheme list](scheme-list.csv) · [range table](range-table.csv) · [routing rules](routing-rules.csv) · [terminals](terminals.csv) · [transactions](transactions.csv) (CSV) · [all five in one workbook (.xlsx)](workbook.xlsx)
 
-**Every range is test data.** Jaywan's ranges are not public: 9999xx numbers are placeholders, and the co-badged ranges were invented inside public test card numbers.
+**Every range is test data.** Al Etihad Payments does not publish Jaywan's ranges: 9999xx numbers are placeholders, and the co-badged ranges were invented inside public test card numbers.
 
 | File | How to read it |
 |---|---|
