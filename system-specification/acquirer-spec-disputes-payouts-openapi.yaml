@@ -557,7 +557,7 @@ paths:
                 event_types: [payment.captured, payment.refunded, payout.sent, payout.returned, dispute.status_changed, statement.published]
                 status: active
                 created_at: '2026-09-22T06:00:00Z'
-                secret: whsec_ZXhhbXBsZS1vbmx5LW5vdC1hLXJlYWwtc2VjcmV0
+                secret: whsec_ZXhhbXBsZS1vbmx5
         '400': {$ref: '#/components/responses/Problem'}
         '401': {$ref: '#/components/responses/Unauthenticated'}
         '403': {$ref: '#/components/responses/Problem'}
